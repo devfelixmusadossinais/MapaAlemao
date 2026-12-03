@@ -132,6 +132,16 @@ h2 .r{color:var(--red)} .dark h2 .r{color:var(--gold)}
 .vpanel li.more{background:none;border-style:dashed;color:#999}
 .vpanel li{background:#202024;border:1px solid #333;color:#eee;border-radius:999px;padding:7px 12px;font-size:13px}
 @media(min-width:641px){#vpanel{min-height:330px}}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 8px;text-align:left}
+@media(max-width:760px){.types{grid-template-columns:repeat(2,1fr)}}
+.types div{background:#151517;border:1px solid #2a2a2e;border-radius:16px;padding:16px;transition:transform .25s,border-color .25s}
+.types div:hover{transform:translateY(-4px);border-color:var(--gold)}
+.types b{display:block;font:900 34px/1 Poppins,sans-serif;color:var(--gold);margin-bottom:6px}
+.types h4{font-size:15px;color:#fff;margin-bottom:4px}
+.types p{font-size:13px;color:#9d9d9d;line-height:1.45}
+.vtit{font-size:clamp(19px,3vw,24px);margin-top:44px}
+.vpanel ul.voc li{background:transparent;border-color:var(--gold);color:var(--gold)}
+.vpanel ul.voc li.more{border-color:#555;color:#999}
 .cefr{max-width:680px;margin:22px auto 0;font-size:14px;color:#9d9d9d;border-top:1px solid #2a2a2e;padding-top:18px}
 .cefr b{color:#fff}
 .hint{font-size:14px;color:#9a9a9a;margin-bottom:6px;animation:nudge 1.8s ease-in-out infinite}
@@ -385,12 +395,21 @@ footer a{color:#bbb;margin:0 8px}
 <section class="dark c" id="volumes">
   <div class="wrap">
     <span class="kicker">Organização do kit</span>
-    <h2 class="rv">Dividido em <span class="r">5 volumes</span>, do V0 ao B2</h2>
-    <p class="lead rv">Você sabe exatamente onde está e qual é o próximo passo. Toque em um volume:</p>
+    <h2 class="rv">Gramática e estrutura <span class="r">do V0 ao B2</span></h2>
+    <p class="lead rv">+300 mapas em 6 tipos, cada um com uma função no seu estudo:</p>
+    <div class="types">
+      <div class="rv"><b data-count="15">15</b><h4>Sons e leitura</h4><p>Alfabeto, tremas, CH, R, ditongos e sílaba forte</p></div>
+      <div class="rv"><b data-count="95">95</b><h4>Gramática</h4><p>Um ponto por mapa: artigos, casos, verbos e ordem da frase</p></div>
+      <div class="rv"><b data-count="90">90</b><h4>Vocabulário por tema</h4><p>12 a 15 palavras por mapa, sempre com o artigo</p></div>
+      <div class="rv"><b data-count="50">50</b><h4>Situações</h4><p>Café, médico, trabalho, viagem, e-mail e telefone</p></div>
+      <div class="rv"><b data-count="20">20</b><h4>Contraste para brasileiro</h4><p>Falsos amigos, erros típicos, português × alemão</p></div>
+      <div class="rv"><b data-count="30">30</b><h4>Revisão e checkpoint</h4><p>Um a cada ~10 mapas, só com perguntas</p></div>
+    </div>
+    <h3 class="vtit rv">Dividido em 5 volumes. Toque em um:</h3>
     <div class="vols" role="tablist"></div>
     <p class="hint">👆 Toque no volume para ver os conteúdos</p>
     <div id="vpanel"></div>
-    <p class="cefr rv">O Quadro Europeu tem 6 níveis, do A1 ao C2. O kit leva você <b>do zero ao B2</b>, o nível de usuário independente: você conversa sobre a maioria dos assuntos e defende uma opinião. C1 e C2 são níveis de proficiência avançada e ficam fora do kit.</p>
+    <p class="cefr rv">O Quadro Europeu tem 6 níveis, do A1 ao C2. O kit leva você <b>do zero ao B2 em gramática e estrutura</b>: no B2 você monta frases complexas, argumenta e escreve de forma formal. C1 e C2 são níveis de proficiência avançada e ficam fora do kit.</p>
   </div>
 </section>
 
@@ -651,25 +670,28 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
 
 // ===== Volumes (dados do app) =====
 var VOL=[
- ['V0','Hallo!',20,'Volume 0 · Hallo! Sons e Leitura','O ponto de partida, para quem nunca viu alemão.',
-  ['Ler em voz alta qualquer palavra em alemão','Pronunciar ä, ö, ü, ß e os dois sons do CH','Entender a pronúncia escrita que o kit usa'],
-  ['O alfabeto','Vogais e tremas (ä, ö, ü)','Os dois sons do CH','ei · ie · eu','As consoantes que enganam','Ritmo e sílaba forte','Como ler a pronúncia do kit']],
+ ['V0','Hallo!',20,'Volume 0 · Hallo! Sons e Leitura','O ponto de partida: sons, leitura e como usar o kit.',
+  ['Ler em voz alta qualquer palavra em alemão','Pronunciar ä, ö, ü, ß, o R e os dois sons do CH','Entender a pronúncia escrita que o kit usa'],
+  ['O alfabeto','Vogais e tremas (ä, ö, ü)','Os dois sons do CH','O R alemão','Ditongos ei · ie · eu','Sílaba forte','Como usar o kit'],[]],
  ['A1','Primeiros Passos',80,'Volume 1 · A1 · Erste Schritte','Seu primeiro nível oficial: se virar no dia a dia.',
-  ['Se apresentar, cumprimentar e falar de você','Usar der, die, das sem chutar','Perguntar, pedir no café e entender as respostas','Falar de horas, números e da sua rotina'],
-  ['Apresentar-se','Cumprimentos e despedidas','As horas','Os números de 0 a 100','der · die · das','ein · eine · kein','sein e haben','O verbo na 2ª posição','As perguntas com W','können, müssen, wollen','Os verbos separáveis','Como dizer “não”','Pedindo no café','Falsos amigos']],
+  ['Se apresentar e falar de você, da família e da rotina','Usar der, die, das sem chutar','Fazer perguntas e negar do jeito certo','Falar de números, horas, casa e comida'],
+  ['Apresentar-se','Números','As horas','der · die · das','sein e haben','O presente','O verbo na posição 2','Perguntas com W','Verbos modais','Verbos separáveis','O acusativo','Negação: nicht × kein'],
+  ['Casa','Comida','Família','Rotina']],
  ['A2','No Caminho',80,'Volume 2 · A2 · Auf dem Weg','Contar o que aconteceu e montar frases mais longas.',
-  ['Contar o que você fez ontem (passado falado)','Usar acusativo e dativo no lugar certo','Ligar ideias com weil e dass','Se virar no médico, nas compras e no transporte'],
-  ['O passado falado (Perfekt)','O dativo','Preposições de duas vias','Quando o verbo vai para o fim','Verbos reflexivos','Comparativo e superlativo','No médico','Compras e roupas','Trem e transporte']],
+  ['Contar o que você fez (passado falado)','Usar acusativo e dativo no lugar certo','Ligar ideias com weil e dass','Comparar, dar instruções e pedir coisas'],
+  ['Perfekt (passado falado)','O dativo','Preposições de duas vias','weil e dass','Comparativo','Verbos reflexivos','Prefixos dos verbos','Imperativo'],
+  ['Saúde','Trabalho','Cidade','Compras','Viagem']],
  ['B1','A Ponte',80,'Volume 3 · B1 · Die Brücke','O salto do básico para o independente.',
-  ['Dar opinião e contar uma história com detalhes','Usar o “se eu fosse…” (Konjunktiv II)','Juntar frases com orações relativas e conectores','Declinar adjetivos sem travar'],
-  ['O “se eu fosse…” (Konjunktiv II)','As orações relativas','O passado escrito (Präteritum)','Declinação de adjetivos','obwohl × trotzdem','Verbos com preposição','Expressões do dia a dia']],
- ['B2','Pista Livre',50,'Volume 4 · B2 · Freie Fahrt','O topo do kit: falar com segurança sobre quase tudo.',
-  ['Argumentar, defender uma ideia e ver prós e contras','Usar a voz passiva e o discurso indireto','Escrever textos mais longos e formais','Entender notícias e textos mais longos'],
-  ['A voz passiva','O discurso indireto (Konjunktiv I)','Hipóteses e argumentação','Particípio como adjetivo','Conectores de argumentação','Formal × informal','Expressões idiomáticas']]];
+  ['Dar opinião e contar uma história no passado','Usar o “se eu fosse…” e a voz passiva','Juntar frases com relativas e conectores','Escrever um e-mail formal e encarar uma entrevista'],
+  ['Präteritum (passado escrito)','Konjunktiv II','Orações relativas','Voz passiva','Genitivo','Declinação do adjetivo','Conectores','Verbos com preposição'],
+  ['Dar opinião','E-mail formal','Entrevista de emprego']],
+ ['B2','Pista Livre',50,'Volume 4 · B2 · Freie Fahrt','O topo do kit em gramática e estrutura.',
+  ['Argumentar e ligar ideias com conectores formais','Usar o discurso indireto e a passiva avançada','Escrever em registro formal, com nominalização'],
+  ['Konjunktiv I (discurso indireto)','Passiva avançada','Nominalização','Conectores de argumentação','Registro formal','Expressões fixas'],[]]];
 (function(){
   var box=document.querySelector('.vols'),pan=document.getElementById('vpanel');
   function show(i,b){box.querySelectorAll('.vol').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');var v=VOL[i];
-    pan.innerHTML='<div class="vpanel"><img src="img/capas/'+v[0]+'.webp" alt="Capa do '+v[3]+'" loading="lazy"><div><h3>'+v[3]+'</h3><p><b style="color:#FFCE00">'+v[2]+' mapas</b> · '+v[4]+'</p><h4>Ao terminar, você consegue:</h4><ol class="can">'+v[5].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><h4>Exemplos de mapas:</h4><ul>'+v[6].map(function(s){return '<li>'+s+'</li>'}).join('')+'<li class="more">e mais…</li></ul></div></div>'}
+    pan.innerHTML='<div class="vpanel"><img src="img/capas/'+v[0]+'.webp" alt="Capa do '+v[3]+'" loading="lazy"><div><h3>'+v[3]+'</h3><p><b style="color:#FFCE00">'+v[2]+' mapas</b> · '+v[4]+'</p><h4>Ao terminar, você consegue:</h4><ol class="can">'+v[5].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><h4>'+(v[0]==='V0'?'Sons e leitura:':'Gramática:')+'</h4><ul>'+v[6].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'+(v[7].length?'<h4>Vocabulário e situações:</h4><ul class="voc">'+v[7].map(function(s){return '<li>'+s+'</li>'}).join('')+'<li class="more">e mais…</li></ul>':'')+'</div></div>'}
   VOL.forEach(function(v,i){var b=document.createElement('button');b.className='vol';b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+v[0]+'</b><span>'+v[1]+'</span><small>'+v[2]+' mapas</small>';b.onclick=function(){show(i,b)};box.appendChild(b);if(i===0)show(i,b)});
   var cur=0,auto=setInterval(function(){cur=(cur+1)%VOL.length;show(cur,box.children[cur])},5000);
   box.addEventListener('click',function(){clearInterval(auto)});
@@ -701,6 +723,10 @@ document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(closeO)});
 document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom]');if(!z)return;lb.querySelector('img').src=z.dataset.zoom;openO(lb)});
 
+// ===== Contadores dos tipos de mapa =====
+(function(){var els=document.querySelectorAll('[data-count]');if(!('IntersectionObserver' in window))return;
+  var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,to=+el.dataset.count,s=performance.now();(function f(n){var p=Math.min((n-s)/1100,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)})},{threshold:.6});
+  els.forEach(function(e){co.observe(e)});})();
 // ===== Revelar ao rolar =====
 (function(){var els=document.querySelectorAll('.rv,.rl');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
