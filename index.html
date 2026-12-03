@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Alemão no Mapa · +300 Mapas Mentais de Alemão do Zero ao B2</title>
-<meta name="description" content="310 mapas mentais de alemão, do zero ao B2: um tema por folha, com pronúncia escrita para brasileiro, exercício e gabarito. No celular ou impresso.">
+<title>Alemão no Mapa · +300 Mapas Visuais de Alemão do V0 ao B2</title>
+<meta name="description" content="+300 mapas visuais de alemão, do V0 ao B2: um tema por folha, com pronúncia escrita para brasileiro, exercício e gabarito. No celular ou impresso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -41,6 +41,8 @@ h2 .r{color:var(--red)} .dark h2 .r{color:var(--gold)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7d0000,0 8px 16px -10px rgba(221,0,0,.6)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .btn.gold{color:var(--ink);background:linear-gradient(180deg,#ffe14d,var(--gold) 55%,var(--gold2));box-shadow:0 6px 0 #a87e00,0 18px 30px -12px rgba(242,183,0,.7)}
+.btn.green{background:linear-gradient(180deg,#2fdc6e,#16a34a 55%,#0f7f39);box-shadow:0 6px 0 #0b5c29,0 18px 30px -12px rgba(22,163,74,.7)}
+.btn.green:active{box-shadow:0 2px 0 #0b5c29}
 .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);animation:none}
 .btn.ghost::after{display:none}
 @keyframes pulse{50%{transform:scale(1.025)}}
@@ -149,10 +151,11 @@ h2 .r{color:var(--red)} .dark h2 .r{color:var(--gold)}
 .arw.l{left:-8px}.arw.r{right:-8px}
 .pr-cap{margin-top:10px;font:700 14px/1.3 Poppins,sans-serif;color:var(--ink)}
 /* mapas */
-.maps .track>*{flex:0 0 min(86%,520px)}
+.mq .row{animation-duration:60s}
+.mq .mapc{width:min(78vw,440px);flex:0 0 auto}
 .mapc{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 40px -24px #000;cursor:zoom-in;transition:transform .25s}
 .mapc:hover{transform:translateY(-6px) rotate(-.4deg)}
-.mapc img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.mapc img{aspect-ratio:16/9;object-fit:contain;width:100%;height:auto;background:#fffdf7}
 .mapc div{padding:12px 14px;text-align:left;color:var(--ink);font-size:14px}
 .mapc b{font-family:Poppins,sans-serif}
 .mapc span{display:inline-block;font:800 11px/1 Inter,sans-serif;background:var(--ink);color:var(--gold);padding:5px 8px;border-radius:6px;margin-right:8px}
@@ -164,7 +167,12 @@ h2 .r{color:var(--red)} .dark h2 .r{color:var(--gold)}
 .bon{display:grid;gap:14px;max-width:760px;margin:34px auto 0}
 .bn{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;background:#151517;border:1px solid #2a2a2e;border-radius:18px;padding:14px;text-align:left;transition:transform .25s,border-color .25s}
 .bn:hover{transform:translateY(-4px);border-color:var(--gold)}
-.bn .slot{border-radius:12px}
+.bcov{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,#1f1f22,#0d0d0f);border:1px solid #333}
+.bcov::before{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#000 33.3%,var(--red) 33.3% 66.6%,var(--gold) 66.6%)}
+.bcov em{font-style:normal;font-size:34px}
+.bcov b{font:800 10px/1 Inter,sans-serif;letter-spacing:.12em;color:var(--gold)}
+.bcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.bn .what{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:4px}
 .bn .slot>span{font-size:11px;padding:8px}
 .bn small{display:inline-block;font:800 11px/1 Inter,sans-serif;letter-spacing:.1em;background:var(--red);color:#fff;padding:5px 9px;border-radius:6px}
 .bn h3{font-size:17.5px;margin:8px 0 4px}
@@ -280,8 +288,8 @@ footer a{color:#bbb;margin:0 8px}
 <!-- 1. HERO -->
 <header class="hero c">
   <div class="wrap">
-    <div class="pill rv"><i class="fl"></i> Do zero ao <b>B2</b> · com pronúncia para brasileiro</div>
-    <h1 class="rv">+300 Mapas Mentais de Alemão: <span class="r">entenda num olhar</span> o que a apostila enrola em 20 páginas</h1>
+    <div class="pill rv"><i class="fl"></i> Do <b>V0</b> ao <b>B2</b> · com pronúncia para brasileiro</div>
+    <h1 class="rv">+300 Mapas Visuais de Alemão: <span class="r">entenda num olhar</span> o que a apostila enrola em 20 páginas</h1>
     <p class="sub rv"><b>Um tema por folha</b>, com a pronúncia escrita do jeito que o brasileiro lê, exemplo, certo × errado e exercício com gabarito. No celular ou impresso.</p>
 
     <div class="hero-art rv">
@@ -293,10 +301,10 @@ footer a{color:#bbb;margin:0 8px}
 
     <div class="offer-card rv">
       <span class="tag">OFERTA DE HOJE</span>
-      <div class="from">A partir de <span>R$ 17</span></div>
-      <p class="de">De <s>R$ 97</s> por R$ 17 no plano Básico · pagamento único</p>
+      <div class="from">A partir de <span>R$ 10</span></div>
+      <p class="de">De <s>R$ 97</s> por R$ 10 no plano Básico · pagamento único</p>
       <ul class="checks">
-        <li>310 mapas em 5 volumes, do alfabeto ao B2</li>
+        <li>+300 mapas visuais em 5 volumes, do V0 ao B2</li>
         <li>Pronúncia aportuguesada com a sílaba forte marcada</li>
         <li>Certo × errado, diálogo e exercício em cada mapa</li>
         <li>App no celular + PDF para imprimir</li>
@@ -313,8 +321,8 @@ footer a{color:#bbb;margin:0 8px}
 </header>
 
 <div class="belt" aria-hidden="true"><div class="row">
-  <span>310 mapas</span><span>do zero ao B2</span><span>pronúncia para brasileiro</span><span>certo × errado</span><span>exercício com gabarito</span><span>no celular e impresso</span><span>acesso vitalício</span>
-  <span>310 mapas</span><span>do zero ao B2</span><span>pronúncia para brasileiro</span><span>certo × errado</span><span>exercício com gabarito</span><span>no celular e impresso</span><span>acesso vitalício</span>
+  <span>+300 mapas visuais</span><span>do V0 ao B2</span><span>pronúncia para brasileiro</span><span>certo × errado</span><span>exercício com gabarito</span><span>no celular e impresso</span><span>acesso vitalício</span>
+  <span>+300 mapas visuais</span><span>do V0 ao B2</span><span>pronúncia para brasileiro</span><span>certo × errado</span><span>exercício com gabarito</span><span>no celular e impresso</span><span>acesso vitalício</span>
 </div></div>
 
 <!-- 2. DOR -->
@@ -330,7 +338,7 @@ footer a{color:#bbb;margin:0 8px}
       <li class="rl">Aprende uma regra hoje e esquece amanhã, porque não tem onde revisar rápido.</li>
       <li class="rl">Lê uma palavra e não faz ideia de como ela se pronuncia.</li>
     </ul>
-    <div class="truth rv"><b>A verdade é que alemão não é impossível.</b> O que falta é tudo organizado num lugar só. São 310 mapas, um tema por folha, com pronúncia para brasileiro: você abre, entende e revisa em minutos.</div>
+    <div class="truth rv"><b>A verdade é que alemão não é impossível.</b> O que falta é tudo organizado num lugar só. São +300 mapas visuais, um tema por mapa, com pronúncia para brasileiro: você abre, entende e revisa em minutos.</div>
     <a class="btn" href="#planos">Quero estudar do jeito certo</a>
   </div>
 </section>
@@ -339,7 +347,7 @@ footer a{color:#bbb;margin:0 8px}
 <section class="cream c">
   <div class="wrap">
     <span class="kicker">Como é organizado · por dentro</span>
-    <h2 class="rv">310 temas. 1 folha cada. <span class="r">Zero enrolação.</span></h2>
+    <h2 class="rv">+300 temas. 1 mapa cada. <span class="r">Zero enrolação.</span></h2>
     <p class="lead rv">Cada mapa vem completo, da regra ao exercício. Este é o mapa A1·11, dos 3 gêneros:</p>
     <div class="anat">
       <div class="anat-img rv" data-zoom="img/mapas/A1-11.webp">
@@ -368,7 +376,7 @@ footer a{color:#bbb;margin:0 8px}
 <section class="dark c" id="volumes">
   <div class="wrap">
     <span class="kicker">Organização do kit</span>
-    <h2 class="rv">Dividido em <span class="r">5 volumes</span>, do zero ao B2</h2>
+    <h2 class="rv">Dividido em <span class="r">5 volumes</span>, do V0 ao B2</h2>
     <p class="lead rv">Você sabe exatamente onde está e qual é o próximo passo. Toque em um volume:</p>
     <div class="vols" role="tablist"></div>
     <p class="hint">👆 Toque no volume para ver os conteúdos</p>
@@ -382,7 +390,7 @@ footer a{color:#bbb;margin:0 8px}
     <div class="rv"><div class="slot r45"><img src="img/gerar/app-celular.webp" alt="" onerror="this.remove()"><span>🖼️ GERAR: <b>img/gerar/app-celular.webp</b><br>2 ou 3 celulares mostrando o app: tela inicial, lista de mapas e um mapa aberto · 4:5<br>(dá para usar prints reais do app)</span></div></div>
     <div>
       <span class="kicker">No seu celular</span>
-      <h2 class="rv">Os 310 mapas no seu bolso, <span class="r">a um toque</span></h2>
+      <h2 class="rv">Os +300 mapas no seu bolso, <span class="r">a um toque</span></h2>
       <ul class="feats">
         <li class="rl"><em>📱</em><div><b>App direto no celular</b><small>Abre no navegador, sem instalar nada</small></div></li>
         <li class="rl"><em>✔️</em><div><b>Marca o que já estudou</b><small>E continua de onde parou</small></div></li>
@@ -419,11 +427,10 @@ footer a{color:#bbb;margin:0 8px}
     <span class="kicker">Mapas reais do kit</span>
     <h2 class="rv">Veja alguns mapas <span class="r">que você vai receber</span></h2>
     <p class="lead rv">Toque em qualquer mapa para ampliar.</p>
-    <div class="car" data-car>
-      <button class="arw l" aria-label="Anterior">‹</button>
-      <div class="track" id="maptrack"></div>
-      <button class="arw r" aria-label="Próximo">›</button>
     </div>
+  <div class="marq mq"><div class="row" id="map1"></div></div>
+  <div class="marq mq rev"><div class="row" id="map2"></div></div>
+  <div class="wrap">
     <div style="margin-top:28px"><a class="btn gold" href="#planos">Quero ver a oferta</a></div>
   </div>
 </section>
@@ -450,13 +457,13 @@ footer a{color:#bbb;margin:0 8px}
     <span class="kicker">Bônus exclusivos</span>
     <h2 class="rv">5 bônus <span class="r">incluídos no Premium</span></h2>
     <div class="bon">
-      <div class="bn rv"><div class="slot r34"><img src="img/gerar/bonus-1.webp" alt="" onerror="this.remove()"><span>GERAR<br>bonus-1.webp</span></div><div><small>BÔNUS 1</small><h3>Guia de Pronúncia para Brasileiros</h3><p>Os sons do alemão do jeito que a gente fala: ä, ö, ü, ch, r e ß sem mistério.</p><div class="val">Valor: <s>R$ 47</s><b>✓ NO PREMIUM</b></div></div></div>
-      <div class="bn rv"><div class="slot r34"><img src="img/gerar/bonus-2.webp" alt="" onerror="this.remove()"><span>GERAR<br>bonus-2.webp</span></div><div><small>BÔNUS 2</small><h3>300 Frases de Sobrevivência</h3><p>Para viagem, trabalho e dia a dia, prontas para usar.</p><div class="val">Valor: <s>R$ 47</s><b>✓ NO PREMIUM</b></div></div></div>
-      <div class="bn rv"><div class="slot r34"><img src="img/gerar/bonus-3.webp" alt="" onerror="this.remove()"><span>GERAR<br>bonus-3.webp</span></div><div><small>BÔNUS 3</small><h3>Os 120 Verbos Mais Usados</h3><p>Com conjugação e frase de exemplo para cada um.</p><div class="val">Valor: <s>R$ 37</s><b>✓ NO PREMIUM</b></div></div></div>
-      <div class="bn rv"><div class="slot r34"><img src="img/gerar/bonus-4.webp" alt="" onerror="this.remove()"><span>GERAR<br>bonus-4.webp</span></div><div><small>BÔNUS 4</small><h3>Tabelas de Bolso</h3><p>der · die · das e os 4 casos numa folha só, para consultar em segundos.</p><div class="val">Valor: <s>R$ 27</s><b>✓ NO PREMIUM</b></div></div></div>
-      <div class="bn rv"><div class="slot r34"><img src="img/gerar/bonus-5.webp" alt="" onerror="this.remove()"><span>GERAR<br>bonus-5.webp</span></div><div><small>BÔNUS 5</small><h3>Plano de Estudos de 15 Minutos</h3><p>O que estudar em cada dia da semana, sem pensar.</p><div class="val">Valor: <s>R$ 27</s><b>✓ NO PREMIUM</b></div></div></div>
+      <div class="bn rv"><div class="bcov"><img src="img/gerar/bonus-1.webp" alt="Capa do bônus 1" loading="lazy" onerror="this.remove()"><em>📚</em><b>BÔNUS 1</b></div><div><small>BÔNUS 1</small><h3>Biblioteca Lesen Leicht</h3><div class="what">📚 Histórias graduadas + áudio</div><p>Histórias curtas do A1 ao B1, com o texto em alemão, tradução lado a lado, vocabulário e áudio para ouvir enquanto lê.</p><div class="val">De <s>R$ 47</s><b>GRÁTIS NO PREMIUM</b></div></div></div>
+      <div class="bn rv"><div class="bcov"><img src="img/gerar/bonus-2.webp" alt="Capa do bônus 2" loading="lazy" onerror="this.remove()"><em>🗣️</em><b>BÔNUS 2</b></div><div><small>BÔNUS 2</small><h3>Alemão Para Usar Hoje</h3><div class="what">🗣️ 500 frases com pronúncia</div><p>Frases para viagem, trabalho, compras e mensagens, com pronúncia aportuguesada e áudio para ouvir e repetir.</p><div class="val">De <s>R$ 47</s><b>GRÁTIS NO PREMIUM</b></div></div></div>
+      <div class="bn rv"><div class="bcov"><img src="img/gerar/bonus-3.webp" alt="Capa do bônus 3" loading="lazy" onerror="this.remove()"><em>📅</em><b>BÔNUS 3</b></div><div><small>BÔNUS 3</small><h3>Schritt für Schritt</h3><div class="what">📅 Plano diário de estudos</div><p>26 semanas de estudo guiado: você sabe qual mapa, frase e verbo estudar a cada dia.</p><div class="val">De <s>R$ 37</s><b>GRÁTIS NO PREMIUM</b></div></div></div>
+      <div class="bn rv"><div class="bcov"><img src="img/gerar/bonus-4.webp" alt="Capa do bônus 4" loading="lazy" onerror="this.remove()"><em>⚡</em><b>BÔNUS 4</b></div><div><small>BÔNUS 4</small><h3>100 Verbos com Prefixo</h3><div class="what">⚡ Separáveis e inseparáveis</div><p>Os verbos que mais aparecem no dia a dia, com o prefixo que muda o sentido, conjugação e exemplos lado a lado.</p><div class="val">De <s>R$ 27</s><b>GRÁTIS NO PREMIUM</b></div></div></div>
+      <div class="bn rv"><div class="bcov"><img src="img/gerar/bonus-5.webp" alt="Capa do bônus 5" loading="lazy" onerror="this.remove()"><em>😎</em><b>BÔNUS 5</b></div><div><small>BÔNUS 5</small><h3>150 Expressões do Alemão Real</h3><div class="what">😎 Como se fala na rua</div><p>Reações, expressões, provérbios e a linguagem da internet, com o equivalente em português.</p><div class="val">De <s>R$ 27</s><b>GRÁTIS NO PREMIUM</b></div></div></div>
     </div>
-    <div class="bsum rv">Valor dos 5 bônus: R$ 185. No Premium, você leva tudo por R$ 37. Confira abaixo ↓</div>
+    <div class="bsum rv">Valor dos 5 bônus: <s>R$ 185</s>. Se o botão do Premium estiver <span style="background:#16a34a;color:#fff;padding:1px 8px;border-radius:6px">verde</span>, você leva todos eles com <b>87% de desconto</b>: mapas + bônus por só R$ 37. Confira abaixo ↓</div>
   </div>
 </section>
 
@@ -470,32 +477,32 @@ footer a{color:#bbb;margin:0 8px}
       <div class="plan pro rv">
         <span class="ribbon">★ MAIS ESCOLHIDO</span>
         <h3>Plano Premium</h3>
-        <p class="who">Os 310 mapas + 5 bônus</p>
+        <p class="who">Os +300 mapas visuais + 5 bônus</p>
         <div class="pimg"><div class="slot r43"><img src="img/gerar/premium.webp" alt="" onerror="this.remove()"><span>🖼️ GERAR: <b>premium.webp</b><br>Mockup: capa do kit + 5 capas de bônus + celular · 4:3</span></div></div>
         <div class="price"><span class="was">De <s>R$ 282</s> por</span></div>
         <div class="price"><span class="now"><sup>R$</sup>37</span><span class="off">87% OFF</span></div>
         <p class="once">Pagamento único · sem mensalidade</p>
         <ul>
-          <li>310 mapas mentais em 5 volumes (do zero ao B2)</li>
-          <li class="sub">Guia de Pronúncia para Brasileiros</li>
-          <li class="sub">300 Frases de Sobrevivência</li>
-          <li class="sub">Os 120 Verbos Mais Usados</li>
-          <li class="sub">Tabelas de Bolso</li>
-          <li class="sub">Plano de Estudos de 15 Minutos</li>
+          <li>+300 mapas visuais em 5 volumes (do V0 ao B2)</li>
+          <li class="sub">Biblioteca Lesen Leicht</li>
+          <li class="sub">Alemão Para Usar Hoje</li>
+          <li class="sub">Schritt für Schritt</li>
+          <li class="sub">100 Verbos com Prefixo</li>
+          <li class="sub">150 Expressões do Alemão Real</li>
           <li>App no celular + PDF para imprimir</li>
           <li>Acesso vitalício</li>
         </ul>
-        <a class="btn gold" data-go="premium" href="#">Eu quero o Premium</a>
+        <a class="btn green" data-go="premium" href="#">Eu quero o Premium</a>
         <div class="seals"><span>⚡ Acesso imediato</span><span>🔒 Compra segura</span><span>🛡️ 7 dias de garantia</span></div>
       </div>
       <div class="plan rv">
         <h3>Plano Básico</h3>
-        <p class="who">Só os mapas</p>
+        <p class="who">Só os +300 mapas visuais</p>
         <div class="price"><span class="was">De <s>R$ 97</s> por</span></div>
-        <div class="price"><span class="now"><sup>R$</sup>17</span><span class="off">82% OFF</span></div>
+        <div class="price"><span class="now"><sup>R$</sup>10</span><span class="off">90% OFF</span></div>
         <p class="once">Pagamento único</p>
         <ul>
-          <li>310 mapas mentais em 5 volumes</li>
+          <li>+300 mapas visuais em 5 volumes</li>
           <li>App no celular + PDF</li>
           <li>Acesso vitalício</li>
           <li class="no">5 bônus</li>
@@ -554,7 +561,7 @@ footer a{color:#bbb;margin:0 8px}
       <details><summary>Funciona no celular?</summary><p>Sim. Os mapas abrem no app pelo navegador do celular, do tablet ou do computador. E você também recebe em PDF para imprimir.</p></details>
       <details><summary>O material é físico?</summary><p>Não. É 100% digital e chega no seu e-mail logo após a compra.</p></details>
       <details><summary>O pagamento é mensal?</summary><p>Não. Você paga uma vez só e o acesso é vitalício.</p></details>
-      <details><summary>Qual a diferença entre o Básico e o Premium?</summary><p>O Básico tem os 310 mapas. O Premium tem os 310 mapas e mais os 5 bônus: guia de pronúncia, 300 frases, 120 verbos, tabelas de bolso e plano de estudos.</p></details>
+      <details><summary>Qual a diferença entre o Básico e o Premium?</summary><p>O Básico tem os +300 mapas visuais. O Premium tem os mapas e mais os 5 bônus: histórias com áudio, 500 frases, plano diário, 100 verbos com prefixo e 150 expressões.</p></details>
       <details><summary>Tenho garantia?</summary><p>Sim. Você tem 7 dias para testar. Se não for para você, pede o reembolso de 100%.</p></details>
     </div>
   </div>
@@ -565,7 +572,7 @@ footer a{color:#bbb;margin:0 8px}
   <div class="wrap thin">
     <span class="kicker">Última chamada</span>
     <h2 class="rv">Amanhã este preço <span class="r">já não existe.</span></h2>
-    <p class="lead rv" style="margin-bottom:28px">310 mapas a partir de R$ 17, ou mais um mês tentando entender alemão sozinho.</p>
+    <p class="lead rv" style="margin-bottom:28px">+300 mapas visuais a partir de R$ 10, ou mais um mês tentando entender alemão sozinho.</p>
     <a class="btn gold" href="#planos">Quero garantir meu plano agora</a>
     <p class="mini">🔒 Pagamento seguro · ⚡ Acesso imediato · 🛡️ 7 dias de garantia</p>
   </div>
@@ -580,7 +587,7 @@ footer a{color:#bbb;margin:0 8px}
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="p">R$ 17<small>a partir de · pagamento único</small></div><a class="btn" href="#planos">Ver planos</a></div>
+<div class="sticky" id="sticky"><div class="p">R$ 10<small>a partir de · pagamento único</small></div><a class="btn" href="#planos">Ver planos</a></div>
 
 <!-- POPUP: quem clica no Básico -->
 <div class="ov" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t">
@@ -589,18 +596,18 @@ footer a{color:#bbb;margin:0 8px}
     <div class="mh">🎁 OFERTA ESPECIAL DESBLOQUEADA</div>
     <div class="mb">
       <h3 id="up-t">ESPERA! Leve o <span>Premium</span> com desconto</h3>
-      <p>Por só <b>R$ 10 a mais</b>, você leva os 5 bônus junto com os mapas:</p>
+      <p>Por só <b>R$ 17 a mais</b>, você leva os 5 bônus junto com os mapas:</p>
       <ul>
-        <li>310 mapas mentais (app + PDF)</li>
-        <li>Guia de Pronúncia para Brasileiros</li>
-        <li>300 Frases de Sobrevivência</li>
-        <li>Os 120 Verbos Mais Usados</li>
-        <li>Tabelas de Bolso</li>
-        <li>Plano de Estudos de 15 Minutos</li>
+        <li>+300 mapas visuais (app + PDF)</li>
+        <li>Biblioteca Lesen Leicht</li>
+        <li>Alemão Para Usar Hoje</li>
+        <li>Schritt für Schritt</li>
+        <li>100 Verbos com Prefixo</li>
+        <li>150 Expressões do Alemão Real</li>
       </ul>
       <p class="mp">Era <s>R$ 37</s> · hoje por<b>R$ 27</b></p>
       <a class="btn" data-go="premium27" href="#" style="max-width:none;margin-top:10px">Quero o Premium por R$ 27</a>
-      <button class="no" data-go="basico" type="button">Não, quero só o Básico de R$ 17</button>
+      <button class="no" data-go="basico" type="button">Não, quero só o Básico de R$ 10</button>
     </div>
   </div>
 </div>
@@ -610,7 +617,7 @@ footer a{color:#bbb;margin:0 8px}
 <script>
 // ===== LINKS DE CHECKOUT (trocar pelos links da Cakto) =====
 var CHECKOUT={
-  basico:'#CHECKOUT-BASICO-17',
+  basico:'#CHECKOUT-BASICO-10',
   premium:'#CHECKOUT-PREMIUM-37',
   premium27:'#CHECKOUT-PREMIUM-27-POPUP'
 };
@@ -642,12 +649,15 @@ var VOL=[
   var box=document.querySelector('.vols'),pan=document.getElementById('vpanel');
   function show(i,b){box.querySelectorAll('.vol').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');var v=VOL[i];
     pan.innerHTML='<div class="vpanel"><img src="img/capas/'+v[0]+'.webp" alt="Capa do '+v[3]+'" loading="lazy"><div><h3>'+v[3]+'</h3><p><b style="color:#FFCE00">'+v[2]+' mapas</b> · '+v[4]+'</p><ul>'+v[5].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div></div>'}
-  VOL.forEach(function(v,i){var b=document.createElement('button');b.className='vol';b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+v[0]+'</b><span>'+v[1]+'</span><small>'+v[2]+' mapas</small>';b.onclick=function(){show(i,b)};box.appendChild(b);if(i===1)show(i,b)});
+  VOL.forEach(function(v,i){var b=document.createElement('button');b.className='vol';b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+v[0]+'</b><span>'+v[1]+'</span><small>'+v[2]+' mapas</small>';b.onclick=function(){show(i,b)};box.appendChild(b);if(i===0)show(i,b)});
+  var cur=0,auto=setInterval(function(){cur=(cur+1)%VOL.length;show(cur,box.children[cur])},3200);
+  box.addEventListener('click',function(){clearInterval(auto)});
 })();
 
 // ===== Mapas reais (do app) =====
 var MAPAS=[['A1-67','Im Café','Pedindo no café'],['V0-01','Das Alphabet','O alfabeto'],['A1-02','Begrüßungen','Cumprimentos e despedidas'],['V0-02','Vokale & Umlaute','Vogais e tremas'],['A1-03','Die Uhrzeit','As horas'],['A1-24','Verb auf Position 2','O verbo na 2ª posição'],['A1-32','Modalverben','können, müssen, wollen'],['V0-07','ich × ach','Os dois sons do CH'],['A1-72','Falsche Freunde','Falsos amigos'],['A2-05','Das Perfekt','O passado falado'],['A2-23','Der Dativ','O dativo'],['A2-32','weil & dass','Quando o verbo vai para o fim'],['B1-08','Konjunktiv II','O “se eu fosse…”'],['B1-30','Relativsätze','As orações relativas']];
-document.getElementById('maptrack').innerHTML=MAPAS.map(function(m){return '<div class="mapc" data-zoom="img/mapas/'+m[0]+'.webp"><img src="img/mapas/'+m[0]+'.webp" alt="Mapa '+m[1]+'" loading="lazy" width="1200" height="675"><div><span>'+m[0].replace('-','·')+'</span><b>'+m[1]+'</b> = '+m[2]+'</div></div>'}).join('');
+function mcard(m){return '<div class="mapc" data-zoom="img/mapas/'+m[0]+'.webp"><img src="img/mapas/'+m[0]+'.webp" alt="Mapa '+m[1]+'" loading="lazy" width="1200" height="675"><div><span>'+m[0].replace('-','·')+'</span><b>'+m[1]+'</b> = '+m[2]+'</div></div>'};
+(function(){var a=MAPAS.slice(0,7).map(mcard).join(''),b=MAPAS.slice(7).map(mcard).join('');document.getElementById('map1').innerHTML=a+a;document.getElementById('map2').innerHTML=b+b})();
 
 // ===== Depoimentos: prints de comentários do Instagram =====
 // Coloque os prints em img/depoimentos/1.webp ... 10.webp
