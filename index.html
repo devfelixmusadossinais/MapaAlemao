@@ -429,6 +429,8 @@ footer a{color:#bbb;margin:0 8px}
 .cg2 .cgt{display:block;font:900 34px/1.05 Poppins,Inter,sans-serif;color:var(--gold);letter-spacing:-.02em;margin-bottom:10px;text-shadow:0 4px 24px rgba(255,206,0,.35)}
 .cg2 .cgn{display:inline-flex;align-items:flex-start;justify-content:center;min-width:120px;margin:2px 0 10px;padding:6px 20px 8px;border-radius:18px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--ink);font:900 62px/1 Poppins,Inter,sans-serif;box-shadow:0 6px 0 #a87f00,0 18px 34px -12px rgba(255,206,0,.55)}
 .cg2 .cgn sup{font-size:26px;margin:6px 0 0 2px}
+.cg2 .cgtop{font:700 17px/1 Inter,sans-serif;color:#f3f3f3;margin:2px 0 8px}
+.cg2 .cgn small{align-self:flex-end;font:900 17px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px 8px}
 .cg2 .cgp{font:600 16px/1.45 Inter,sans-serif;margin:0;color:#f3f3f3}
 .cg2 .cgp b{color:#fff;font-weight:800}.cg2 .cgp span{color:#4ade80;font-weight:900}
 .cg2 .cgconf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -785,7 +787,8 @@ footer a{color:#bbb;margin:0 8px}
     <div class="cgflag"></div><div class="cgconf" aria-hidden="true"></div>
     <div class="cgico">🎉</div>
     <b class="cgt">Parabéns!</b>
-    <div class="cgn" id="cgn" hidden><span id="cgnum">0</span><sup>ª</sup></div>
+    <p class="cgtop" id="cgtop" hidden>Você foi a</p>
+    <div class="cgn" id="cgn" hidden><span id="cgnum">0</span><sup>ª</sup><small>pessoa</small></div>
     <p class="cgp" id="cgp"></p>
   </div>
   <div class="modal" id="upm" hidden>
@@ -802,7 +805,7 @@ footer a{color:#bbb;margin:0 8px}
         <li><span>150 Expressões do Alemão Real</span><em>R$ 27</em></li>
         <li class="pe"><span>📊 Painel de Evolução no app</span><em>incluso</em></li>
       </ul>
-      <p class="mp">Era <s>R$ 37</s> · hoje por<b>R$ 27</b></p>
+      <p class="mp">Era <s>R$ 282</s> · hoje <s>R$ 37</s> · para você<b>R$ 27</b></p>
       <a class="btn green ubtn" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=CWRKSV0">Quero o Premium por R$ 27</a>
       <a class="no" href="https://checkout.wiven.com.br/checkout/cmx7w9wxy20ck01pwcqpu2ppt?offer=Y421TYV">Não, só quero os 100 mapas por R$ 10</a>
     </div>
@@ -919,8 +922,8 @@ document.querySelector('[data-basico]').addEventListener('click',function(){
   var nPos=30,done=false;
   function mostrar(){
     if(done||tok!==upTok)return;done=true;
-    m.hidden=true;ld.hidden=false;cgn.hidden=!nPos;
-    cgp.innerHTML=nPos?'Você foi a <b>'+nPos+'ª pessoa</b> a iniciar a finalização de compra. Por isso ganhou um <span>desconto especial</span>.':'Você iniciou a finalização de compra. Por isso ganhou um <span>desconto especial</span>.';
+    m.hidden=true;ld.hidden=false;cgn.hidden=!nPos;document.getElementById('cgtop').hidden=!nPos;
+    cgp.innerHTML=nPos?'a querer comprar o mapa. Por isso ganhou um <span>desconto especial</span>.':'Você iniciou a compra do mapa. Por isso ganhou um <span>desconto especial</span>.';
     openO(up);
     ld.animate([{transform:'scale(.75)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
     ld.querySelector('.cgico').animate([{transform:'rotate(-14deg) scale(1)'},{transform:'rotate(14deg) scale(1.18)'},{transform:'rotate(-14deg) scale(1)'}],{duration:700,iterations:3,easing:'ease-in-out'});
