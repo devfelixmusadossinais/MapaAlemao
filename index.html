@@ -419,6 +419,9 @@ footer a{color:#bbb;margin:0 8px}
 .ubar{height:8px;border-radius:8px;background:#2a2a2e;overflow:hidden}
 .ubar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:8px}
 #up .modal{max-height:94vh;overflow:auto}
+.ucg{padding:4px 0}.ucgi{font-size:46px;line-height:1;margin-bottom:10px;display:inline-block}
+.ucg b{display:block;font:900 26px/1.1 Inter,sans-serif;color:var(--gold);margin-bottom:8px}
+.ucg p{font:600 16px/1.45 Inter,sans-serif;margin:0;min-height:0}.ucg p span{color:#4ade80;font-weight:800}
 #up .mb{padding:16px 20px 16px}
 #up h3{font-size:21px;margin-bottom:8px}
 .upimg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto 6px;border-radius:14px}
@@ -436,7 +439,7 @@ footer a{color:#bbb;margin:0 8px}
 #up h3{font-size:18px;line-height:1.2;margin:0 26px 8px}
 .upimg{max-width:min(210px,26vh)!important;margin-bottom:4px!important}
 .gain{font-size:15px!important;margin:2px 0 0!important}
-.gain .p17{background:var(--gold);color:var(--ink);padding:1px 7px;border-radius:6px;white-space:nowrap}
+#up h3 .p17,.gain .p17{background:var(--gold);color:var(--ink);padding:1px 7px;border-radius:6px;white-space:nowrap}
 #up ul.ugain{margin:6px 0 6px}
 #up .ugain li{padding:3px 0 3px 22px;font-size:12.5px;line-height:1.3}
 #up .ugain li::before{top:3px;font-size:11px}
@@ -456,6 +459,7 @@ footer a{color:#bbb;margin:0 8px}
 #up .ugain li.pe::before{content:none}#up .ugain li.pe{padding-left:0;font-weight:700;color:#15803d}#up .ugain li.pe em{text-decoration:none}
 /* v16: listas dos planos e última chamada */
 .plan ul.tight li.mp3 b{display:block;color:var(--ink);font-size:14.5px}
+.plan ul.tight li.mp3 em{display:block;font-style:normal;font-weight:700;color:#15803d;font-size:13px}
 .plan ul.tight li.mp3 small{display:block;font-size:12.5px;color:var(--mut)}
 .plan ul.tight li.nob{background:#fff1f1;border:1px solid #fecaca;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:12.5px;line-height:1.5;color:#7a1f1f}
 .plan ul.tight li.nob::before{content:none}
@@ -649,7 +653,7 @@ footer a{color:#bbb;margin:0 8px}
         <div class="mock"><img src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão, os 5 bônus e o app no celular" loading="lazy" width="1000" height="750"></div>
         <div class="price"><span class="was">De <s>R$ 282</s> por</span><span class="now"><sup>R$</sup>37</span><span class="off">87% OFF</span></div>
         <ul class="tight">
-          <li class="mp3"><b>+ 100 mapas visuais do Básico</b><b>+ Mais de 200 mapas visuais</b><small>Acesso pelo app ou em PDF</small></li>
+          <li class="mp3"><b>300 mapas visuais</b><em>100 do Básico + 200 extras</em><small>Acesso pelo app ou em PDF</small></li>
           <li class="app"><b>📊 Painel de Evolução:</b> você acompanha seu progresso e sabe exatamente onde está falhando</li>
           <li class="bx"><b>Bônus 1:</b> Biblioteca Lesen Leicht · histórias com áudio</li>
           <li class="bx"><b>Bônus 2:</b> Alemão Para Usar Hoje · 500 frases</li>
@@ -767,16 +771,17 @@ footer a{color:#bbb;margin:0 8px}
 <!-- POPUP: quem clica no Básico (carregamento > oferta desbloqueada) -->
 <div class="ov" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t">
   <div class="uld" id="uld">
-    <div class="ring"></div>
-    <p id="uldt">Verificando ofertas disponíveis…</p>
-    <div class="ubar"><i id="ubar"></i></div>
+    <div class="uw"><div class="ring"></div>
+    <p id="uldt">Iniciando sua compra…</p>
+    <div class="ubar"><i id="ubar"></i></div></div>
+    <div class="ucg" hidden><div class="ucgi">🎉</div><b>Parabéns!</b><p>Você iniciou sua compra e ganhou um <span>desconto especial</span>.</p></div>
   </div>
   <div class="modal" id="upm" hidden>
     <button class="x" data-close aria-label="Fechar">×</button>
     <div class="mb">
-      <h3 id="up-t">ESPERA! Oferta especial do <span>Premium</span> desbloqueada</h3>
+      <h3 id="up-t">Você recebeu uma oferta especial: o <span>Premium</span> por apenas <b class="p17">R$ 17</b> a mais</h3>
       <img class="upimg" src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão e os 5 bônus" width="1000" height="750">
-      <p class="gain">Por mais <b class="p17">R$ 17</b>, você ganha <b class="g">+200 mapas</b> e <b class="g">R$ 235 em bônus</b></p>
+      <p class="gain">Você ganha <b class="g">+200 mapas mentais</b> e <b class="g">todos os bônus (R$ 235)</b></p>
       <ul class="ugain"><li class="pe"><span>🗺️ +200 mapas visuais (total de +300)</span><em>incluso</em></li>
         <li><span>Lesen Leicht · histórias com áudio</span><em>R$ 67</em></li>
         <li><span>Alemão Para Usar Hoje · 500 frases</span><em>R$ 57</em></li>
@@ -787,7 +792,7 @@ footer a{color:#bbb;margin:0 8px}
       </ul>
       <p class="mp">Era <s>R$ 37</s> · hoje por<b>R$ 27</b></p>
       <a class="btn green ubtn" href="https://pay.cakto.com.br/rak8gdu">Quero o Premium por R$ 27</a>
-      <a class="no" href="https://pay.cakto.com.br/muvny9f">Não, quero só os 100 mapas por R$ 10</a>
+      <a class="no" href="https://pay.cakto.com.br/muvny9f">Não, só quero os 100 mapas por R$ 10</a>
     </div>
   </div>
 </div>
@@ -896,16 +901,20 @@ function openO(o){o.classList.add('on');document.body.style.overflow='hidden'}
 function closeO(o){o.classList.remove('on');document.body.style.overflow=''}
 document.querySelector('[data-basico]').addEventListener('click',function(){
   var ld=document.getElementById('uld'),m=document.getElementById('upm'),bar=document.getElementById('ubar'),tx=document.getElementById('uldt'),ring=ld.querySelector('.ring');
-  ld.hidden=false;m.hidden=true;bar.style.width='0';tx.textContent='Verificando ofertas disponíveis…';openO(up);
+  var uw=ld.querySelector('.uw'),cg=ld.querySelector('.ucg');
+  ld.hidden=false;m.hidden=true;uw.hidden=false;cg.hidden=true;bar.style.width='0';tx.textContent='Iniciando sua compra…';openO(up);
   var spin=ring.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:800,iterations:Infinity});
-  var t0=Date.now(),T=1900,msgs=['Verificando ofertas disponíveis…','Buscando um desconto para você…','Oferta encontrada!'];
-  (function f(){var p=Math.min((Date.now()-t0)/T,1);bar.style.width=(p*100)+'%';tx.textContent=msgs[p<.45?0:p<.9?1:2];
+  var t0=Date.now(),T=1300,msgs=['Iniciando sua compra…','Verificando ofertas…'];
+  (function f(){var p=Math.min((Date.now()-t0)/T,1);bar.style.width=(p*100)+'%';tx.textContent=msgs[p<.55?0:1];
     if(p<1){requestAnimationFrame(f);return}
-    setTimeout(function(){spin.cancel();ld.hidden=true;m.hidden=false;
+    spin.cancel();uw.hidden=true;cg.hidden=false;
+    cg.animate([{transform:'scale(.7)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});
+    cg.querySelector('.ucgi').animate([{transform:'rotate(-14deg) scale(1)'},{transform:'rotate(14deg) scale(1.15)'},{transform:'rotate(-14deg) scale(1)'}],{duration:700,iterations:3,easing:'ease-in-out'});
+    setTimeout(function(){ld.hidden=true;m.hidden=false;
       m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
       [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
       var bt=m.querySelector('.ubtn');bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
-    },350)})();
+    },2600)})();
 });
 document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-close'))closeO(o)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(closeO)});

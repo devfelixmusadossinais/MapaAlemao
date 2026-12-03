@@ -441,7 +441,7 @@ footer a{color:#bbb;margin:0 8px}
 #up h3{font-size:18px;line-height:1.2;margin:0 26px 8px}
 .upimg{max-width:min(210px,26vh)!important;margin-bottom:4px!important}
 .gain{font-size:15px!important;margin:2px 0 0!important}
-.gain .p17{background:var(--gold);color:var(--ink);padding:1px 7px;border-radius:6px;white-space:nowrap}
+#up h3 .p17,.gain .p17{background:var(--gold);color:var(--ink);padding:1px 7px;border-radius:6px;white-space:nowrap}
 #up ul.ugain{margin:6px 0 6px}
 #up .ugain li{padding:3px 0 3px 22px;font-size:12.5px;line-height:1.3}
 #up .ugain li::before{top:3px;font-size:11px}
@@ -775,16 +775,16 @@ footer a{color:#bbb;margin:0 8px}
 <div class="ov" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t">
   <div class="uld" id="uld">
     <div class="uw"><div class="ring"></div>
-    <p id="uldt">Processando sua escolha…</p>
+    <p id="uldt">Iniciando sua compra…</p>
     <div class="ubar"><i id="ubar"></i></div></div>
-    <div class="ucg" hidden><div class="ucgi">🎉</div><b>Parabéns!</b><p>Por escolher os mapas hoje, você ganhou uma <span>oferta especial</span>.</p></div>
+    <div class="ucg" hidden><div class="ucgi">🎉</div><b>Parabéns!</b><p>Você iniciou sua compra e ganhou um <span>desconto especial</span>.</p></div>
   </div>
   <div class="modal" id="upm" hidden>
     <button class="x" data-close aria-label="Fechar">×</button>
     <div class="mb">
-      <h3 id="up-t">ESPERA! Oferta especial do <span>Premium</span> desbloqueada</h3>
+      <h3 id="up-t">Você recebeu uma oferta especial: o <span>Premium</span> por apenas <b class="p17">R$ 10</b> a mais</h3>
       <img class="upimg" src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão e os 5 bônus" width="1000" height="750">
-      <p class="gain">Por mais <b class="p17">R$ 10</b>, você ganha <b class="g">R$ 235 em bônus</b> e economiza <b class="g">R$ 12,90</b></p>
+      <p class="gain">Você ganha <b class="g">todos os bônus (R$ 235)</b> e economiza <b class="g">R$ 12,90</b></p>
       <ul class="ugain">
         <li><span>Lesen Leicht · histórias com áudio</span><em>R$ 67</em></li>
         <li><span>Alemão Para Usar Hoje · 500 frases</span><em>R$ 57</em></li>
@@ -905,9 +905,9 @@ function closeO(o){o.classList.remove('on');document.body.style.overflow=''}
 document.querySelector('[data-basico]').addEventListener('click',function(){
   var ld=document.getElementById('uld'),m=document.getElementById('upm'),bar=document.getElementById('ubar'),tx=document.getElementById('uldt'),ring=ld.querySelector('.ring');
   var uw=ld.querySelector('.uw'),cg=ld.querySelector('.ucg');
-  ld.hidden=false;m.hidden=true;uw.hidden=false;cg.hidden=true;bar.style.width='0';tx.textContent='Processando sua escolha…';openO(up);
+  ld.hidden=false;m.hidden=true;uw.hidden=false;cg.hidden=true;bar.style.width='0';tx.textContent='Iniciando sua compra…';openO(up);
   var spin=ring.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:800,iterations:Infinity});
-  var t0=Date.now(),T=1300,msgs=['Processando sua escolha…','Verificando ofertas…'];
+  var t0=Date.now(),T=1300,msgs=['Iniciando sua compra…','Verificando ofertas…'];
   (function f(){var p=Math.min((Date.now()-t0)/T,1);bar.style.width=(p*100)+'%';tx.textContent=msgs[p<.55?0:1];
     if(p<1){requestAnimationFrame(f);return}
     spin.cancel();uw.hidden=true;cg.hidden=false;
