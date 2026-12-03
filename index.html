@@ -446,6 +446,14 @@ footer a{color:#bbb;margin:0 8px}
 #up .no{margin-top:9px;font-size:13px}
 @media(max-height:640px){.upimg{max-width:min(170px,22vh)!important}#up .ugain li{font-size:12px;padding:2px 0 2px 22px}}
 #up .ubtn{min-height:0!important;line-height:1.2!important;padding:10px 14px!important;max-width:280px!important;box-shadow:0 4px 0 #0b5c29!important}
+/* v15: painel de evolução e "não vem" do básico */
+.plan ul.tight li.app{background:#ecfdf3;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px 10px 12px;margin:6px 0;font-size:13px;line-height:1.45;color:#14532d}
+.plan ul.tight li.app::before{content:none}
+.plan ul.tight li.app b{color:#15803d}
+.plan ul.tight li.no2{color:#7a1f1f;font-size:13px;line-height:1.45}
+.plan ul.tight li.no2::before{content:"✕";color:var(--red);font-weight:900}
+.plan ul.tight li.no2 b{color:var(--red)}
+#up .ugain li.pe::before{content:none}#up .ugain li.pe{padding-left:0;font-weight:700;color:#15803d}#up .ugain li.pe em{text-decoration:none}
 </style>
 </head>
 <body>
@@ -608,6 +616,7 @@ footer a{color:#bbb;margin:0 8px}
         <div class="price"><span class="was">De <s>R$ 282</s> por</span><span class="now"><sup>R$</sup>37</span><span class="off">87% OFF</span></div>
         <ul class="tight">
           <li>+300 mapas visuais (app + PDF)</li>
+          <li class="app"><b>📊 Painel de Evolução no app:</b> mostra quanto você já domina em cada volume, avisa o que revisar no dia certo (1, 3, 7 e 21 dias) e aponta os temas que ainda não fixaram. Você sabe exatamente onde está falhando.</li>
           <li class="bx"><b>Bônus 1:</b> Biblioteca Lesen Leicht · histórias com áudio</li>
           <li class="bx"><b>Bônus 2:</b> Alemão Para Usar Hoje · 500 frases</li>
           <li class="bx"><b>Bônus 3:</b> Schritt für Schritt · plano diário</li>
@@ -623,9 +632,10 @@ footer a{color:#bbb;margin:0 8px}
         <p class="who">Só os +300 mapas visuais</p>
         <div class="price"><span class="was">De <s>R$ 19,90</s> por</span><span class="now"><sup>R$</sup>10</span><span class="off">50% OFF</span></div>
         <ul class="tight">
-          <li>+300 mapas visuais (app + PDF)</li>
+          <li>+300 mapas visuais (app de leitura + PDF)</li>
           <li>Acesso vitalício</li>
-          <li class="no">5 bônus</li>
+          <li class="no2"><b>Não vem nenhum dos 5 bônus:</b> sem histórias com áudio, sem as 500 frases, sem o plano diário, sem os 100 verbos e sem as 150 expressões</li>
+          <li class="no2"><b>Sem o Painel de Evolução:</b> você estuda no escuro, sem saber o que já domina, o que revisar nem onde está errando</li>
         </ul>
         <button class="btn ghost" data-basico type="button">Só quero os mapas</button>
       </div>
@@ -689,7 +699,7 @@ footer a{color:#bbb;margin:0 8px}
       <details><summary>Funciona no celular?</summary><p>Sim. Os mapas abrem no app pelo navegador do celular, do tablet ou do computador. E você também recebe em PDF para imprimir.</p></details>
       <details><summary>O material é físico?</summary><p>Não. É 100% digital e chega no seu e-mail logo após a compra.</p></details>
       <details><summary>O pagamento é mensal?</summary><p>Não. Você paga uma vez só e o acesso é vitalício.</p></details>
-      <details><summary>Qual a diferença entre o Básico e o Premium?</summary><p>O Básico tem os +300 mapas visuais. O Premium tem os mapas e mais os 5 bônus: Biblioteca Lesen Leicht, Alemão Para Usar Hoje, Schritt für Schritt, 100 Verbos com Prefixo e 150 Expressões do Alemão Real.</p></details>
+      <details><summary>Qual a diferença entre o Básico e o Premium?</summary><p>O Básico tem só os +300 mapas visuais, para ler no app e imprimir. O Premium tem os mapas, o Painel de Evolução no app (progresso por volume, revisão no dia certo e os temas que ainda não fixaram) e os 5 bônus: Biblioteca Lesen Leicht, Alemão Para Usar Hoje, Schritt für Schritt, 100 Verbos com Prefixo e 150 Expressões do Alemão Real.</p></details>
       <details><summary>Tenho garantia?</summary><p>Sim. Você tem 7 dias para testar. Se não for para você, pede o reembolso de 100%.</p></details>
     </div>
   </div>
@@ -740,6 +750,7 @@ footer a{color:#bbb;margin:0 8px}
         <li><span>Schritt für Schritt · plano diário</span><em>R$ 37</em></li>
         <li><span>100 Verbos com Prefixo</span><em>R$ 27</em></li>
         <li><span>150 Expressões do Alemão Real</span><em>R$ 27</em></li>
+        <li class="pe"><span>📊 Painel de Evolução no app</span><em>incluso</em></li>
       </ul>
       <p class="mp">Era <s>R$ 37</s> · hoje por<b>R$ 27</b></p>
       <a class="btn green ubtn" href="https://pay.cakto.com.br/rak8gdu">Quero o Premium por R$ 27</a>
