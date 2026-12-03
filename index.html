@@ -402,6 +402,7 @@ footer a{color:#bbb;margin:0 8px}
 .marq.drag{cursor:grabbing}
 .marq img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .plan ul.tight li.bx{padding-top:3px;padding-bottom:3px}.plan ul.tight li.bx::before{content:"🎁";background:none;color:inherit;font-size:13px}
+.ig{align-self:center}.ig>img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -593,16 +594,18 @@ footer a{color:#bbb;margin:0 8px}
 
 <!-- 11. DEPOIMENTOS (comentários do Instagram) -->
 <!-- ==================================================================
-     LEMBRAR: TROCAR OS DEPOIMENTOS!
-     Colocar prints REAIS de comentários de alunos do Alemão no Mapa em
-     img/depoimentos/1.webp ... 10.webp (aparecem sozinhos no lugar do tracejado).
+     Prints reais de clientes que compraram outros materiais do Lucas
+     (confirmado pelo Lucas em 2026-12-03). Por isso o título fala em
+     "nossos materiais", e não no kit de alemão.
+     Quando chegarem prints de alunos do Alemão no Mapa, trocar em
+     img/depoimentos/1.webp ... 10.webp e ajustar o título.
      Número de alunos (real, informado pelo Lucas): mais de 600, em ALUNOS no fim da página.
-     Não usar prints de outro produto (ex.: batidosproteicos).
      ================================================================== -->
 <section class="c">
   <div class="wrap">
-    <span class="kicker">Quem já está usando</span>
-    <h2 class="rv">+<span data-alunos>[PROVA REAL AQUI]</span> pessoas <span class="r">já estão com os mapas na mão</span></h2>
+    <span class="kicker">Quem já comprou</span>
+    <h2 class="rv">Comentários de quem já recebeu <span class="r">os nossos materiais</span></h2>
+    <p class="lead rv">Arraste para ver mais comentários.</p>
   </div>
   <div class="marq"><div class="row" id="ig1"></div></div>
   <div class="marq rev"><div class="row" id="ig2"></div></div>
@@ -678,7 +681,7 @@ function mcard(m){return '<div class="mapc" data-zoom="img/mapas/'+m[0]+'.webp">
 // ===== Depoimentos: prints de comentários do Instagram =====
 // Coloque os prints em img/depoimentos/1.webp ... 10.webp
 (function(){
-  function card(n){return '<div class="ig"><div class="slot"><img src="img/depoimentos/'+n+'.webp" alt="Comentário de aluno no Instagram" loading="lazy" onerror="this.remove()"><span>[PROVA REAL AQUI]<br>print do comentário · <b>img/depoimentos/'+n+'.webp</b></span></div></div>'}
+  function card(n){return '<div class="ig"><img src="img/depoimentos/'+n+'.webp" alt="Comentário de cliente" loading="lazy" onerror="this.parentNode.remove()"></div>'}
   function fill(id,arr){var h=arr.map(card).join('');document.getElementById(id).innerHTML=h+h}
   fill('ig1',[1,2,3,4,5]);fill('ig2',[6,7,8,9,10]);
 })();
