@@ -454,6 +454,29 @@ footer a{color:#bbb;margin:0 8px}
 .plan ul.tight li.no2::before{content:"✕";color:var(--red);font-weight:900}
 .plan ul.tight li.no2 b{color:var(--red)}
 #up .ugain li.pe::before{content:none}#up .ugain li.pe{padding-left:0;font-weight:700;color:#15803d}#up .ugain li.pe em{text-decoration:none}
+/* v16: listas dos planos e última chamada */
+.plan ul.tight li.mp3 b{display:block;color:var(--ink);font-size:14.5px}
+.plan ul.tight li.mp3 small{display:block;font-size:12.5px;color:var(--mut)}
+.plan ul.tight li.nob{background:#fff1f1;border:1px solid #fecaca;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:12.5px;line-height:1.5;color:#7a1f1f}
+.plan ul.tight li.nob::before{content:none}
+.plan ul.tight li.nob b{display:block;color:var(--red);font-size:13.5px;margin-bottom:2px}
+.plan ul.tight li.nob span{display:block;text-decoration:line-through;text-decoration-color:rgba(221,0,0,.55);color:#9b5555}
+.plan:not(.pro) .seals{margin-top:10px}
+.final .lead b{color:#fff}
+.ultck{display:inline-block;margin:6px auto 0;color:var(--gold);font-weight:700;font-size:14.5px;line-height:1.5}
+.ultck b{background:#000;border:1px solid #333;color:#fff;padding:2px 8px;border-radius:7px;white-space:nowrap}
+/* v17: painel no bônus, itens do básico em par */
+.plusop{display:inline-block;margin-top:6px;font-size:.62em;color:var(--gold)}
+.pevo{display:flex;gap:14px;align-items:flex-start;max-width:640px;margin:22px auto 0;background:#12241a;border:1px solid #1f6b3a;border-radius:18px;padding:16px 18px;text-align:left}
+.pevo em{font-style:normal;font-size:28px;line-height:1}
+.pevo b{display:block;color:#4ade80;font:800 16px/1.3 Poppins,sans-serif;margin-bottom:4px}
+.pevo p{color:#cfe9d8;font-size:14px;margin:0}
+.plan ul.tight li.app{padding:9px 12px!important;font-size:13px}
+.plan ul.tight li.nopair{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0!important;border:0}
+.plan ul.tight li.nopair::before{content:none}
+.nopair span{background:#fff1f1;border:1px solid #fecaca;border-radius:12px;padding:10px 8px;text-align:center}
+.nopair b{display:block;color:var(--red);font-size:13px;line-height:1.25}
+.nopair small{display:block;color:#9b5555;font-size:11.5px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -586,7 +609,7 @@ footer a{color:#bbb;margin:0 8px}
 <section class="dark c" id="bonus">
   <div class="wrap">
     <span class="kicker">Bônus exclusivos</span>
-    <h2 class="rv">5 bônus <span class="r">incluídos no Premium</span></h2>
+    <h2 class="rv">5 bônus <span class="r">incluídos no Premium</span><br><span class="plusop">+ otimização de estudo</span></h2>
     <div class="car bcar" data-car data-auto data-count-el="#bpos">
       <div class="track">
         <div class="bk"><img src="img/bonus/bonus-1.webp" alt="Capa do bônus: Biblioteca Lesen Leicht" loading="lazy" width="520" height="650"><small>BÔNUS 1</small><h3>Biblioteca Lesen Leicht</h3><p>Histórias do A1 ao B1 com tradução e áudio.</p><div class="val">Valor: <b>R$ 47</b></div></div>
@@ -597,6 +620,7 @@ footer a{color:#bbb;margin:0 8px}
       </div>
       <div class="bnav"><button class="arw2 l" aria-label="Bônus anterior">‹</button><span id="bpos">1/5</span><button class="arw2 r" aria-label="Próximo bônus">›</button></div>
     </div>
+    <div class="pevo rv"><em>📊</em><div><b>Painel de Evolução no app</b><p>Mostra quanto você já domina em cada volume, avisa o que revisar no dia certo (1, 3, 7 e 21 dias) e aponta os temas que ainda não fixaram. Você para de estudar no escuro.</p></div></div>
     <div class="bsum rv"><span class="bsum-v">Valor dos 5 bônus: <s>R$ 185</s></span>Se o botão do Premium estiver <span class="gr">verde</span>, você leva <b>todos os bônus + os mapas com 87% de desconto</b>. <span class="down">Confira abaixo ↓</span></div>
   </div>
 </section>
@@ -615,29 +639,27 @@ footer a{color:#bbb;margin:0 8px}
         <div class="mock"><img src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão, os 5 bônus e o app no celular" loading="lazy" width="1000" height="750"></div>
         <div class="price"><span class="was">De <s>R$ 282</s> por</span><span class="now"><sup>R$</sup>37</span><span class="off">87% OFF</span></div>
         <ul class="tight">
-          <li>+300 mapas visuais (app + PDF)</li>
-          <li class="app"><b>📊 Painel de Evolução no app:</b> mostra quanto você já domina em cada volume, avisa o que revisar no dia certo (1, 3, 7 e 21 dias) e aponta os temas que ainda não fixaram. Você sabe exatamente onde está falhando.</li>
+          <li class="mp3"><b>+300 mapas visuais</b><small>Acesso pelo app e em PDF</small></li>
+          <li class="app"><b>📊 Painel de Evolução:</b> você acompanha seu progresso e sabe exatamente onde está falhando</li>
           <li class="bx"><b>Bônus 1:</b> Biblioteca Lesen Leicht · histórias com áudio</li>
           <li class="bx"><b>Bônus 2:</b> Alemão Para Usar Hoje · 500 frases</li>
           <li class="bx"><b>Bônus 3:</b> Schritt für Schritt · plano diário</li>
           <li class="bx"><b>Bônus 4:</b> 100 Verbos com Prefixo</li>
           <li class="bx"><b>Bônus 5:</b> 150 Expressões do Alemão Real</li>
-          <li>Pagamento único · acesso vitalício</li>
         </ul>
         <a class="btn green" href="https://pay.cakto.com.br/g28iejd">Eu quero o Premium</a>
-        <div class="seals"><span>⚡ Acesso imediato</span><span>🔒 Compra segura</span><span>🛡️ 7 dias</span></div>
+        <div class="seals"><span>⚡ Acesso imediato</span><span>🔒 Compra segura</span><span>🛡️ 7 dias</span><span>💳 Pagamento único</span></div>
       </div>
       <div class="plan rv">
         <h3>Plano Básico</h3>
         <p class="who">Só os +300 mapas visuais</p>
         <div class="price"><span class="was">De <s>R$ 19,90</s> por</span><span class="now"><sup>R$</sup>10</span><span class="off">50% OFF</span></div>
         <ul class="tight">
-          <li>+300 mapas visuais (app de leitura + PDF)</li>
-          <li>Acesso vitalício</li>
-          <li class="no2"><b>Não vem nenhum dos 5 bônus:</b> sem histórias com áudio, sem as 500 frases, sem o plano diário, sem os 100 verbos e sem as 150 expressões</li>
-          <li class="no2"><b>Sem o Painel de Evolução:</b> você estuda no escuro, sem saber o que já domina, o que revisar nem onde está errando</li>
+          <li class="mp3"><b>+300 mapas visuais</b><small>Só para visualizar, no app e em PDF</small></li>
+          <li class="nopair"><span><b>✕ Sem os 5 bônus</b><small>R$ 185 em materiais</small></span><span><b>✕ Sem o Painel de Evolução</b><small>não acompanha seu progresso</small></span></li>
         </ul>
         <button class="btn ghost" data-basico type="button">Só quero os mapas</button>
+        <div class="seals"><span>⚡ Acesso imediato</span><span>💳 Pagamento único</span></div>
       </div>
     </div>
   </div>
@@ -709,12 +731,13 @@ footer a{color:#bbb;margin:0 8px}
 <section class="final dark c">
   <div class="wrap thin">
     <span class="kicker">Última chamada</span>
-    <h2 class="rv">Este preço vale <span class="r">só até as <b data-hora>--h</b> de hoje.</span></h2>
-    <p class="lead rv">Depois desse horário, o desconto acaba. Garanta agora os +300 mapas com os 5 bônus.</p>
+    <h2 class="rv">A próxima conversa em alemão <span class="r">não vai esperar você decorar a gramática.</span></h2>
+    <p class="lead rv">Você quer abrir a boca e montar a frase sem travar? Ou continuar estudando semanas e esquecendo tudo no dia seguinte? <b>Com um tema por folha, na próxima vez que precisar falar, você vai saber o que dizer.</b></p>
+    <p class="ultck rv">✓ R$ 37 hoje ou mais um ano chutando no der, die, das. Promoção válida só hoje, até as <b data-hora>--h</b></p>
     <div class="lastc rv">
       <img src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão, os 5 bônus e o app no celular" loading="lazy" width="1000" height="750">
       <div class="lp"><span class="was">De <s>R$ 282</s> por</span><span class="now"><sup>R$</sup>37</span><span class="off">87% OFF</span></div>
-      <a class="btn green" href="https://pay.cakto.com.br/g28iejd">Quero o Premium agora</a>
+      <a class="btn green" href="https://pay.cakto.com.br/g28iejd">Parar de travar: quero o Premium</a>
       <p class="mini">🔒 Pagamento seguro · ⚡ Acesso imediato · 🛡️ 7 dias de garantia</p>
     </div>
   </div>
