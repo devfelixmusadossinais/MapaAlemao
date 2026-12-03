@@ -378,6 +378,19 @@ footer a{color:#bbb;margin:0 8px}
 .mock{height:auto!important;display:block!important;margin:4px 0 14px!important}
 .mock img{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
 .hero-art img{border-radius:22px}
+
+/* v8 */
+.feat4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 30px}
+@media(max-width:760px){.feat4{grid-template-columns:repeat(2,1fr)}}
+.feat4 div{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px 14px;transition:transform .25s,border-color .25s}
+.feat4 div:hover{transform:translateY(-5px);border-color:var(--gold)}
+.feat4 em{display:block;font-style:normal;font-size:30px;margin-bottom:8px}
+.feat4 b{display:block;font-family:Poppins,sans-serif;color:var(--ink);font-size:15px;margin-bottom:4px}
+.feat4 small{font-size:13px;color:var(--mut)}
+[data-auto] .vp{overflow:hidden;padding:6px 0 14px;touch-action:pan-y;cursor:grab}
+[data-auto] .track{overflow:visible!important;scroll-snap-type:none!important;padding:0!important;will-change:transform}
+[data-auto] .track>*{user-select:none;-webkit-user-drag:none}
+[data-auto] .track img{pointer-events:none}
 </style>
 </head>
 <body>
@@ -501,19 +514,16 @@ footer a{color:#bbb;margin:0 8px}
 
 <!-- 5. NO CELULAR -->
 <section class="c">
-  <div class="wrap phone">
-    <div class="rv"><div class="slot r45"><img src="img/gerar/app-celular.webp" alt="" onerror="this.remove()"><span>🖼️ GERAR: <b>img/gerar/app-celular.webp</b><br>2 ou 3 celulares mostrando o app: tela inicial, lista de mapas e um mapa aberto · 4:5<br>(dá para usar prints reais do app)</span></div></div>
-    <div>
-      <span class="kicker">No seu celular</span>
-      <h2 class="rv">Os +300 mapas no seu bolso, <span class="r">a um toque</span></h2>
-      <ul class="feats">
-        <li class="rl"><em>📱</em><div><b>App direto no celular</b><small>Abre no navegador, sem instalar nada</small></div></li>
-        <li class="rl"><em>✔️</em><div><b>Marca o que já estudou</b><small>E continua de onde parou</small></div></li>
-        <li class="rl"><em>🖨️</em><div><b>PDF em alta resolução</b><small>Para imprimir e colar na parede</small></div></li>
-        <li class="rl"><em>♾️</em><div><b>Acesso vitalício</b><small>Paga uma vez e é seu</small></div></li>
-      </ul>
-      <a class="btn" href="#planos">Quero no meu celular</a>
+  <div class="wrap">
+    <span class="kicker">No seu celular</span>
+    <h2 class="rv">Os +300 mapas no seu bolso, <span class="r">a um toque</span></h2>
+    <div class="feat4">
+      <div class="rv"><em>📱</em><b>App direto no celular</b><small>Abre no navegador, sem instalar nada</small></div>
+      <div class="rv"><em>✔️</em><b>Marca o que já estudou</b><small>E continua de onde parou</small></div>
+      <div class="rv"><em>🖨️</em><b>PDF em alta resolução</b><small>Para imprimir e colar na parede</small></div>
+      <div class="rv"><em>♾️</em><b>Acesso vitalício</b><small>Paga uma vez e é seu</small></div>
     </div>
+    <a class="btn" href="#planos">Quero no meu celular</a>
   </div>
 </section>
 
@@ -699,18 +709,27 @@ document.querySelectorAll('[data-alunos]').forEach(function(e){e.textContent=ALU
 // ===== Volumes: destaque passando sozinho =====
 (function(){var v=document.querySelectorAll('#vcards .vc'),i=0;if(!v.length)return;v[0].classList.add('on');
   setInterval(function(){v[i].classList.remove('on');i=(i+1)%v.length;v[i].classList.add('on')},1800)})();
-// ===== Carrosséis automáticos (na prática e bônus) =====
+// ===== Carrosséis automáticos (na prática e bônus): deslize fluido e infinito =====
 document.querySelectorAll('[data-car][data-auto]').forEach(function(c){
-  var t=c.querySelector('.track'),pos=c.dataset.countEl?document.querySelector(c.dataset.countEl):null,n=t.children.length,hold=0;
-  function step(){var f=t.firstElementChild;return f?f.getBoundingClientRect().width+16:300}
-  function idx(){return Math.min(n-1,Math.round(t.scrollLeft/step()))}
-  function next(){if(t.scrollLeft+t.clientWidth>=t.scrollWidth-8)t.scrollTo({left:0});else t.scrollBy({left:step()})}
-  function prev(){if(t.scrollLeft<=4)t.scrollTo({left:t.scrollWidth});else t.scrollBy({left:-step()})}
-  if(pos)t.addEventListener('scroll',function(){pos.textContent=(idx()+1)+'/'+n},{passive:true});
-  ['pointerdown','touchstart','wheel'].forEach(function(ev){t.addEventListener(ev,function(){hold=Date.now()},{passive:true})});
+  var t=c.querySelector('.track'),pos=c.dataset.countEl?document.querySelector(c.dataset.countEl):null,n=t.children.length,cur=0,busy=false,hold=0;
+  [].forEach.call(t.children,function(el,i){el.dataset.i=i});
+  var vp=document.createElement('div');vp.className='vp';t.parentNode.insertBefore(vp,t);vp.appendChild(t);
+  function step(){var a=t.children[0],b=t.children[1];return b?b.getBoundingClientRect().left-a.getBoundingClientRect().left:300}
+  function upd(){cur=+t.children[0].dataset.i;if(pos)pos.textContent=(cur+1)+'/'+n}
+  var EZ='cubic-bezier(.65,0,.35,1)',D=750;
+  function after(an,fn){var d=false;function f(){if(d)return;d=true;try{an.cancel()}catch(e){}fn()}an.onfinish=f;setTimeout(f,D+80)}
+  function next(){if(busy)return;busy=true;var w=step();
+    var a=t.animate([{transform:'translateX(0)'},{transform:'translateX('+(-w)+'px)'}],{duration:D,easing:EZ});
+    after(a,function(){t.appendChild(t.firstElementChild);upd();busy=false})}
+  function prev(){if(busy)return;busy=true;t.insertBefore(t.lastElementChild,t.firstElementChild);var w=step();upd();
+    var a=t.animate([{transform:'translateX('+(-w)+'px)'},{transform:'translateX(0)'}],{duration:D,easing:EZ});
+    after(a,function(){busy=false})}
   var l=c.querySelector('.arw2.l')||c.querySelector('.arw.l'),r=c.querySelector('.arw2.r')||c.querySelector('.arw.r');
   if(l)l.onclick=function(){hold=Date.now();prev()};if(r)r.onclick=function(){hold=Date.now();next()};
-  setInterval(function(){if(Date.now()-hold>6000)next()},3000);
+  var x0=null;vp.addEventListener('pointerdown',function(e){x0=e.clientX;hold=Date.now()});
+  vp.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(dx<-40)next();else if(dx>40)prev()});
+  vp.addEventListener('mouseenter',function(){hold=Date.now()+60000});vp.addEventListener('mouseleave',function(){hold=Date.now()});
+  upd();setInterval(function(){if(Date.now()-hold>5000&&!document.hidden)next()},3200);
 });
 // ===== Popup do Básico e lightbox =====
 var up=document.getElementById('up'),lb=document.getElementById('lb');
