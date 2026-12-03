@@ -423,7 +423,7 @@ footer a{color:#bbb;margin:0 8px}
 #up .modal{max-height:94vh;overflow:auto}
 .ucg{padding:4px 0}.ucgi{font-size:46px;line-height:1;margin-bottom:10px;display:inline-block}
 .ucg b{display:block;font:900 26px/1.1 Inter,sans-serif;color:var(--gold);margin-bottom:8px}
-.ucg p{font:600 16px/1.45 Inter,sans-serif;margin:0;min-height:0}.ucg p span{color:#4ade80;font-weight:800}
+.ucg p{font:600 16px/1.45 Inter,sans-serif;margin:0;min-height:0}.ucg p b.pos{display:inline;font:900 19px/1 Inter,sans-serif;color:var(--gold);margin:0}.ucg p span{color:#4ade80;font-weight:800}
 #up .mb{padding:16px 20px 16px}
 #up h3{font-size:21px;margin-bottom:8px}
 .upimg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto 6px;border-radius:14px}
@@ -664,7 +664,7 @@ footer a{color:#bbb;margin:0 8px}
           <li class="bx"><b>Bônus 4:</b> 100 Verbos com Prefixo</li>
           <li class="bx"><b>Bônus 5:</b> 150 Expressões do Alemão Real</li>
         </ul>
-        <a class="btn green" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=B11KK49">Eu quero o Premium</a>
+        <a class="btn green" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=O7QNFTL">Eu quero o Premium</a>
         <div class="seals"><span>⚡ Acesso imediato</span><span>🔒 Compra segura</span><span>🛡️ 7 dias</span><span>💳 Pagamento único</span></div>
       </div>
       <div class="plan rv">
@@ -754,7 +754,7 @@ footer a{color:#bbb;margin:0 8px}
     <div class="lastc rv">
       <img src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão, os 5 bônus e o app no celular" loading="lazy" width="1000" height="750">
       <div class="lp"><span class="was">De <s>R$ 282</s> por</span><span class="now"><sup>R$</sup>49<span class="cts">,90</span></span><span class="off">82% OFF</span></div>
-      <a class="btn green" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=B11KK49">Parar de travar: quero o Premium</a>
+      <a class="btn green" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=O7QNFTL">Parar de travar: quero o Premium</a>
       <p class="mini">🔒 Pagamento seguro · ⚡ Acesso imediato · 🛡️ 7 dias de garantia</p>
     </div>
   </div>
@@ -777,7 +777,7 @@ footer a{color:#bbb;margin:0 8px}
     <div class="uw"><div class="ring"></div>
     <p id="uldt">Iniciando sua compra…</p>
     <div class="ubar"><i id="ubar"></i></div></div>
-    <div class="ucg" hidden><div class="ucgi">🎉</div><b>Parabéns!</b><p>Você iniciou sua compra e ganhou um <span>desconto especial</span>.</p></div>
+    <div class="ucg" hidden><div class="ucgi">🎉</div><b>Parabéns!</b><p>Você iniciou o processo de compra e, por conta disso, recebeu uma <span>oferta especial</span>.</p></div>
   </div>
   <div class="modal" id="upm" hidden>
     <button class="x" data-close aria-label="Fechar">×</button>
@@ -794,8 +794,8 @@ footer a{color:#bbb;margin:0 8px}
         <li class="pe"><span>📊 Painel de Evolução no app</span><em>incluso</em></li>
       </ul>
       <p class="mp">Era <s>R$ 49,90</s> · hoje por<b>R$ 37</b></p>
-      <a class="btn green ubtn" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=CWRKSV0">Quero o Premium por R$ 37</a>
-      <a class="no" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=5TBJT1N">Não, quero só o Básico de R$ 27</a>
+      <a class="btn green ubtn" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=RD8R3AQ">Quero o Premium por R$ 37</a>
+      <a class="no" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=RYDGR0H">Não, quero só o Básico de R$ 27</a>
     </div>
   </div>
 </div>
@@ -905,11 +905,17 @@ function closeO(o){o.classList.remove('on');document.body.style.overflow=''}
 document.querySelector('[data-basico]').addEventListener('click',function(){
   var ld=document.getElementById('uld'),m=document.getElementById('upm'),bar=document.getElementById('ubar'),tx=document.getElementById('uldt'),ring=ld.querySelector('.ring');
   var uw=ld.querySelector('.uw'),cg=ld.querySelector('.ucg');
+  // posição real do dia (função do Netlify); sem resposta, mostra o texto sem número
+  var cgp=cg.querySelector('p'),nPos=0,hoje=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
+  try{var sv=JSON.parse(sessionStorage.getItem('pos_compra')||'null');if(sv&&sv.d===hoje)nPos=sv.n}catch(e){}
+  if(!nPos&&window.fetch){fetch('/api/clique',{method:'POST'}).then(function(r){return r.json()}).then(function(j){if(j&&j.n>0){nPos=j.n;try{sessionStorage.setItem('pos_compra',JSON.stringify({d:hoje,n:nPos}))}catch(e){}}}).catch(function(){})}
+  cgp.innerHTML='Você iniciou o processo de compra e, por conta disso, recebeu uma <span>oferta especial</span>.';
   ld.hidden=false;m.hidden=true;uw.hidden=false;cg.hidden=true;bar.style.width='0';tx.textContent='Iniciando sua compra…';openO(up);
   var spin=ring.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:800,iterations:Infinity});
   var t0=Date.now(),T=1300,msgs=['Iniciando sua compra…','Verificando ofertas…'];
   (function f(){var p=Math.min((Date.now()-t0)/T,1);bar.style.width=(p*100)+'%';tx.textContent=msgs[p<.55?0:1];
     if(p<1){requestAnimationFrame(f);return}
+    if(nPos)cgp.innerHTML='Você foi a <b class="pos">'+nPos+'ª</b> pessoa hoje a iniciar o processo de compra. Por conta disso, você recebeu uma <span>oferta especial</span>.';
     spin.cancel();uw.hidden=true;cg.hidden=false;
     cg.animate([{transform:'scale(.7)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});
     cg.querySelector('.ucgi').animate([{transform:'rotate(-14deg) scale(1)'},{transform:'rotate(14deg) scale(1.15)'},{transform:'rotate(-14deg) scale(1)'}],{duration:700,iterations:3,easing:'ease-in-out'});
