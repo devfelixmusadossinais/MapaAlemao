@@ -431,6 +431,8 @@ footer a{color:#bbb;margin:0 8px}
 .cg2 .cgn sup{font-size:26px;margin:6px 0 0 2px}
 .cg2 .cgtop{font:700 17px/1 Inter,sans-serif;color:#f3f3f3;margin:2px 0 8px}
 .cg2 .cgn small{align-self:flex-end;font:900 17px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px 8px}
+.cg2 .cgbtn{margin-top:18px;border:0;border-radius:14px;padding:14px 30px;font:900 17px/1 Inter,sans-serif;background:linear-gradient(180deg,#34d058,#16a34a);color:#fff;cursor:pointer;box-shadow:0 5px 0 #0b5c29,0 14px 26px -10px rgba(34,197,94,.6);text-transform:uppercase;letter-spacing:.02em}
+.cg2 .cgbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #0b5c29}
 .cg2 .cgp{font:600 16px/1.45 Inter,sans-serif;margin:0;color:#f3f3f3}
 .cg2 .cgp b{color:#fff;font-weight:800}.cg2 .cgp span{color:#4ade80;font-weight:900}
 .cg2 .cgconf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -790,6 +792,7 @@ footer a{color:#bbb;margin:0 8px}
     <p class="cgtop" id="cgtop" hidden>Você foi a</p>
     <div class="cgn" id="cgn" hidden><span id="cgnum">0</span><sup>ª</sup><small>pessoa</small></div>
     <p class="cgp" id="cgp"></p>
+    <button class="cgbtn" id="cgbtn" type="button">Ver desconto</button>
   </div>
   <div class="modal" id="upm" hidden>
     <button class="x" data-close aria-label="Fechar">×</button>
@@ -932,11 +935,13 @@ document.querySelector('[data-basico]').addEventListener('click',function(){
     var box=ld.querySelector('.cgconf'),cor=['#DD0000','#FFCE00','#ffffff','#000000'];box.innerHTML='';
     for(var k=0;k<26;k++){var i=document.createElement('i');i.style.left=(Math.random()*100)+'%';i.style.background=cor[k%4];box.appendChild(i);
       i.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(420px) rotate('+(360+Math.random()*360)+'deg)',opacity:0}],{duration:1500+Math.random()*1000,delay:Math.random()*500,easing:'ease-in',fill:'forwards'})}
-    setTimeout(function(){if(tok!==upTok||!up.classList.contains('on'))return;ld.hidden=true;m.hidden=false;
+    var abrir=function(){if(tok!==upTok||!up.classList.contains('on')||ld.hidden)return;ld.hidden=true;m.hidden=false;
       m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
       [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
       var bt=m.querySelector('.ubtn');bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
-    },2800);
+    };
+    var tm=setTimeout(abrir,5800);
+    document.getElementById('cgbtn').onclick=function(){clearTimeout(tm);abrir()};
   }
   mostrar();
 });
