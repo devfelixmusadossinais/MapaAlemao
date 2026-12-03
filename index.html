@@ -412,6 +412,23 @@ footer a{color:#bbb;margin:0 8px}
 .lastc .btn{max-width:none;width:100%}
 .lastc .mini{color:var(--mut);margin-top:10px}
 .proof .av{width:32px;height:32px;margin-left:-9px}.proof .av:first-child{margin-left:0}
+/* v13: popup com carregamento */
+.uld{width:100%;max-width:340px;background:#111;border:1px solid #2a2a2e;border-radius:22px;padding:30px 24px 26px;text-align:center;color:#fff}
+.uld .ring{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:5px solid #333;border-top-color:var(--gold);border-right-color:var(--red)}
+.uld p{font:700 15px/1.4 Inter,sans-serif;margin-bottom:14px;min-height:21px}
+.ubar{height:8px;border-radius:8px;background:#2a2a2e;overflow:hidden}
+.ubar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:8px}
+#up .modal{max-height:94vh;overflow:auto}
+#up .mb{padding:16px 20px 16px}
+#up h3{font-size:21px;margin-bottom:8px}
+.upimg{display:block;width:100%;max-width:250px;height:auto;margin:0 auto 6px;border-radius:14px}
+.gain{font-size:14.5px;color:var(--ink);margin-bottom:2px}.gain .g{white-space:nowrap;background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:6px}
+#up ul.ugain{margin:8px 0 10px}
+#up .ugain li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0 6px 26px;font-size:13.5px;border-bottom:1px dashed #e8e2d4}
+#up .ugain li::before{content:"🎁";top:6px;font-size:13px}
+#up .ugain em{font-style:normal;font-weight:800;color:#15803d;white-space:nowrap;text-decoration:line-through;text-decoration-color:rgba(21,128,61,.35)}
+#up .mp b{font-size:38px}
+.ubtn{max-width:300px!important;margin:8px auto 0!important;padding:13px 16px!important;font-size:15px!important}
 </style>
 </head>
 <body>
@@ -687,24 +704,29 @@ footer a{color:#bbb;margin:0 8px}
 
 <div class="sticky" id="sticky"><div class="p">R$ 10<small>a partir de · pagamento único</small></div><a class="btn" href="#planos">Ver planos</a></div>
 
-<!-- POPUP: quem clica no Básico -->
+<!-- POPUP: quem clica no Básico (carregamento > oferta desbloqueada) -->
 <div class="ov" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t">
-  <div class="modal">
+  <div class="uld" id="uld">
+    <div class="ring"></div>
+    <p id="uldt">Verificando ofertas disponíveis…</p>
+    <div class="ubar"><i id="ubar"></i></div>
+  </div>
+  <div class="modal" id="upm" hidden>
     <button class="x" data-close aria-label="Fechar">×</button>
     <div class="mh">🎁 OFERTA ESPECIAL DESBLOQUEADA</div>
     <div class="mb">
       <h3 id="up-t">ESPERA! Leve o <span>Premium</span> com desconto</h3>
-      <p>Por só <b>R$ 17 a mais</b>, você leva os 5 bônus junto com os mapas:</p>
-      <ul>
-        <li>+300 mapas visuais (app + PDF)</li>
-        <li>Biblioteca Lesen Leicht</li>
-        <li>Alemão Para Usar Hoje</li>
-        <li>Schritt für Schritt</li>
-        <li>100 Verbos com Prefixo</li>
-        <li>150 Expressões do Alemão Real</li>
+      <img class="upimg" src="img/gerar/premium.webp" alt="Plano Premium: kit +300 mapas mentais de alemão e os 5 bônus" width="1000" height="750">
+      <p class="gain">Por só <b>R$ 17 a mais</b>, você ganha <b class="g">R$ 185 em bônus</b>:</p>
+      <ul class="ugain">
+        <li><span>Biblioteca Lesen Leicht · histórias com áudio</span><em>R$ 47</em></li>
+        <li><span>Alemão Para Usar Hoje · 500 frases</span><em>R$ 47</em></li>
+        <li><span>Schritt für Schritt · plano diário</span><em>R$ 37</em></li>
+        <li><span>100 Verbos com Prefixo</span><em>R$ 27</em></li>
+        <li><span>150 Expressões do Alemão Real</span><em>R$ 27</em></li>
       </ul>
       <p class="mp">Era <s>R$ 37</s> · hoje por<b>R$ 27</b></p>
-      <a class="btn" href="https://pay.cakto.com.br/rak8gdu" style="max-width:none;margin-top:10px">Quero o Premium por R$ 27</a>
+      <a class="btn green ubtn" href="https://pay.cakto.com.br/rak8gdu">Quero o Premium por R$ 27</a>
       <a class="no" href="https://pay.cakto.com.br/muvny9f">Não, quero só o Básico de R$ 10</a>
     </div>
   </div>
@@ -812,7 +834,19 @@ document.querySelectorAll('.marq').forEach(function(m){
 var up=document.getElementById('up'),lb=document.getElementById('lb');
 function openO(o){o.classList.add('on');document.body.style.overflow='hidden'}
 function closeO(o){o.classList.remove('on');document.body.style.overflow=''}
-document.querySelector('[data-basico]').addEventListener('click',function(){openO(up)});
+document.querySelector('[data-basico]').addEventListener('click',function(){
+  var ld=document.getElementById('uld'),m=document.getElementById('upm'),bar=document.getElementById('ubar'),tx=document.getElementById('uldt'),ring=ld.querySelector('.ring');
+  ld.hidden=false;m.hidden=true;bar.style.width='0';tx.textContent='Verificando ofertas disponíveis…';openO(up);
+  var spin=ring.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:800,iterations:Infinity});
+  var t0=Date.now(),T=1900,msgs=['Verificando ofertas disponíveis…','Buscando um desconto para você…','Oferta encontrada!'];
+  (function f(){var p=Math.min((Date.now()-t0)/T,1);bar.style.width=(p*100)+'%';tx.textContent=msgs[p<.45?0:p<.9?1:2];
+    if(p<1){requestAnimationFrame(f);return}
+    setTimeout(function(){spin.cancel();ld.hidden=true;m.hidden=false;
+      m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
+      [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
+      var bt=m.querySelector('.ubtn');bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
+    },350)})();
+});
 document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-close'))closeO(o)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(closeO)});
 document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom]');if(!z)return;lb.querySelector('img').src=z.dataset.zoom;openO(lb)});
