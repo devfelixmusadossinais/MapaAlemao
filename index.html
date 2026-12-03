@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/capas/kit.webp">
+<link rel="preload" as="image" href="img/gerar/app-celular.webp">
 <style>
 :root{--blk:#0b0b0c;--ink:#141414;--txt:#3b3b3b;--mut:#6d6d6d;--red:#DD0000;--red2:#b00000;--gold:#FFCE00;--gold2:#f2b700;--cream:#fdf8ec;--line:#ece6d6;--r:20px;--sh:0 24px 50px -28px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -362,6 +362,22 @@ footer a{color:#bbb;margin:0 8px}
 .plan ul.tight{margin:14px 0 6px!important}
 .plan ul.tight li{font-size:13.5px;padding:5px 0 5px 24px}
 .plan:not(.pro) ul.tight{margin:6px 0 16px!important}
+
+/* v7 */
+.proof{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:12.5px;color:var(--txt);box-shadow:0 8px 20px -14px rgba(0,0,0,.4);margin-bottom:18px;text-align:left;line-height:1.3}
+.proof b{color:var(--ink)}
+.avs{display:flex;flex:0 0 auto}
+.av{position:relative;width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-8px;overflow:hidden;display:grid;place-items:center;font:800 11px/1 Inter,sans-serif;color:#fff}
+.av:first-child{margin-left:0}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av1{background:#DD0000}.av2{background:#111}.av3{background:#e0a800}.av4{background:#2563eb}
+.vcards{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
+.vc{padding:18px 8px!important}
+.vc b{font-size:28px!important;margin-bottom:6px}
+.vc small{font-size:13px!important}
+.mock{height:auto!important;display:block!important;margin:4px 0 14px!important}
+.mock img{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.hero-art img{border-radius:22px}
 </style>
 </head>
 <body>
@@ -371,13 +387,13 @@ footer a{color:#bbb;margin:0 8px}
 <!-- 1. HERO -->
 <header class="hero c">
   <div class="wrap">
-    <div class="pill rv"><i class="fl"></i> <b>+<span data-alunos>[PROVA REAL AQUI]</span> alunos</b> já estudam com os mapas</div>
+    <div class="proof rv"><span class="avs"><span class="av av1"><img src="img/alunos/1.webp" alt="" onerror="this.remove()">M</span><span class="av av2"><img src="img/alunos/2.webp" alt="" onerror="this.remove()">J</span><span class="av av3"><img src="img/alunos/3.webp" alt="" onerror="this.remove()">A</span><span class="av av4"><img src="img/alunos/4.webp" alt="" onerror="this.remove()">R</span></span><span>Mais de <b><span data-alunos>[PROVA REAL AQUI]</span> alunos</b> já estudam com os mapas</span></div>
     <h1 class="rv">+300 mapas visuais de alemão: tudo organizado do básico ao avançado, <span class="r">um tema por folha</span></h1>
     <p class="sub rv">Fique fluente estudando 30 minutos por dia. <b>Minutos com os mapas valem horas de aula de curso caro.</b></p>
 
     <div class="hero-art rv">
       <!-- IMAGEM: troque por img/gerar/hero.webp se quiser uma foto em vez da capa -->
-      <img src="img/capas/kit.webp" alt="Capa do kit +300 Mapas Mentais de Alemão" width="600" height="800">
+      <img src="img/gerar/app-celular.webp" alt="Os mapas mentais de alemão no celular e no tablet" width="900" height="1124">
       <div class="badge b1">🗣️ Pronúncia escrita<small>[dêa TICH] = der Tisch</small></div>
       <div class="badge b2">✅ Exercício + gabarito<small>em todo mapa</small></div>
     </div>
@@ -387,9 +403,9 @@ footer a{color:#bbb;margin:0 8px}
       <div class="from">A partir de <span>R$ 10</span></div>
       <p class="de">De <s>R$ 97</s> por R$ 10 no plano Básico · pagamento único</p>
       <ul class="checks">
-        <li>+300 mapas visuais em 5 volumes, do V0 ao B2</li>
+        <li>+300 mapas visuais em 5 volumes</li>
         <li>Pronúncia aportuguesada com a sílaba forte marcada</li>
-        <li>Certo × errado, diálogo e exercício em cada mapa</li>
+        <li>Certo × errado, diálogo e exercício</li>
         <li>App no celular + PDF para imprimir</li>
       </ul>
       <a class="btn" href="#planos">Quero os meus mapas</a>
@@ -415,10 +431,10 @@ footer a{color:#bbb;margin:0 8px}
     <h2 class="rv">Quantas vezes você já <span class="r">começou o alemão</span> e parou no meio?</h2>
     <div class="pain-img rv"><div class="slot r43"><img src="img/gerar/dor.webp" alt="" onerror="this.remove()"><span>🖼️ GERAR: <b>img/gerar/dor.webp</b><br>Brasileiro(a) frustrado(a) na mesa, cercado de apostilas, post-its e celular com app de idioma · 4:3</span></div></div>
     <ul class="pains">
-      <li class="rl">Faz semanas de ofensiva no aplicativo e ainda não consegue montar uma frase sozinho.</li>
-      <li class="rl">Chega no der, die, das e sente que está chutando.</li>
-      <li class="rl">Junta PDF, vídeo e apostila e não sabe o que estudar primeiro.</li>
-      <li class="rl">Aprende uma regra hoje e esquece amanhã, porque não tem onde revisar rápido.</li>
+      <li class="rl">Semanas estudando e ainda não consegue montar uma frase sozinho.</li>
+      <li class="rl">Sente que está chutando no der, die, das.</li>
+      <li class="rl">Não sabe o que estudar primeiro, sem planejamento.</li>
+      <li class="rl">Aprende uma regra hoje e esquece amanhã, porque não tem onde revisar.</li>
       <li class="rl">Lê uma palavra e não faz ideia de como ela se pronuncia.</li>
     </ul>
     <div class="truth rv"><b>A verdade é que alemão não é impossível.</b> O que falta é tudo organizado num lugar só. São +300 mapas visuais, um tema por mapa, com pronúncia para brasileiro: você abre, entende e revisa em minutos.</div>
@@ -440,11 +456,11 @@ footer a{color:#bbb;margin:0 8px}
       <div class="rv"><b data-count="30">30</b><h4>Revisão</h4><p>Um checkpoint a cada ~10 mapas</p></div>
     </div>
     <div class="vcards" id="vcards">
-      <div class="vc rv"><img src="img/capas/V0.webp" alt="Volume 0" loading="lazy"><b>V0</b><span>Hallo!</span><small>20 mapas</small></div>
-      <div class="vc rv"><img src="img/capas/A1.webp" alt="Volume 1 A1" loading="lazy"><b>A1</b><span>Primeiros Passos</span><small>80 mapas</small></div>
-      <div class="vc rv"><img src="img/capas/A2.webp" alt="Volume 2 A2" loading="lazy"><b>A2</b><span>No Caminho</span><small>80 mapas</small></div>
-      <div class="vc rv"><img src="img/capas/B1.webp" alt="Volume 3 B1" loading="lazy"><b>B1</b><span>A Ponte</span><small>80 mapas</small></div>
-      <div class="vc rv"><img src="img/capas/B2.webp" alt="Volume 4 B2" loading="lazy"><b>B2</b><span>Pista Livre</span><small>50 mapas</small></div>
+      <div class="vc rv"><b>V0</b><small>20 mapas</small></div>
+      <div class="vc rv"><b>A1</b><small>80 mapas</small></div>
+      <div class="vc rv"><b>A2</b><small>80 mapas</small></div>
+      <div class="vc rv"><b>B1</b><small>80 mapas</small></div>
+      <div class="vc rv"><b>B2</b><small>50 mapas</small></div>
     </div>
   </div>
 </section>
@@ -547,7 +563,7 @@ footer a{color:#bbb;margin:0 8px}
         <span class="ribbon">★ MAIS ESCOLHIDO</span>
         <h3>Plano Premium</h3>
         <p class="who">+300 mapas visuais <b class="plus">+ 5 BÔNUS</b></p>
-        <div class="mock"><img class="mk-kit" src="img/capas/kit.webp" alt="Kit +300 Mapas Mentais de Alemão" loading="lazy"><div class="mk-b"><img src="img/bonus/bonus-1.webp" alt="" loading="lazy"><img src="img/bonus/bonus-2.webp" alt="" loading="lazy"><img src="img/bonus/bonus-3.webp" alt="" loading="lazy"><img src="img/bonus/bonus-4.webp" alt="" loading="lazy"><img src="img/bonus/bonus-5.webp" alt="" loading="lazy"></div></div>
+        <div class="mock"><img src="img/gerar/premium.webp" alt="Plano Premium: +300 mapas mentais de alemão e os 5 bônus" loading="lazy" width="900" height="676"></div>
         <div class="price"><span class="was">De <s>R$ 282</s> por</span><span class="now"><sup>R$</sup>37</span><span class="off">87% OFF</span></div>
         <a class="btn green" data-go="premium" href="#">Eu quero o Premium</a>
         <ul class="tight">
