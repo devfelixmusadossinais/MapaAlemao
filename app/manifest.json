@@ -1,0 +1,12 @@
+{
+  "name": "Mapas Mentais de Alemão",
+  "short_name": "Alemão",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#213b87",
+  "theme_color": "#213b87",
+  "icons": [
+    { "src": "files/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "files/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
