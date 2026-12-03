@@ -1,0 +1,10 @@
+Solte aqui as imagens com estes nomes exatos (.webp). A página troca o espaço tracejado pela imagem sozinha.
+dor.webp          4:3  Brasileiro(a) frustrado(a) estudando, apostilas, post-its, celular com app de idioma
+app-celular.webp  4:5  2-3 celulares com o app: início, lista de mapas, mapa aberto (pode ser print real)
+pratica-1.webp    3:4  Mapas impressos colados na parede do quarto
+pratica-2.webp    3:4  Mão segurando tablet com um mapa aberto, café ao lado
+pratica-3.webp    3:4  Pessoa no ônibus/metrô revisando um mapa no celular
+pratica-4.webp    3:4  Mapa impresso na mesa com marca-texto e caderno
+bonus-1..5.webp   3:4  Capas dos 5 bônus (Pronúncia, 300 Frases, 120 Verbos, Tabelas de Bolso, Plano 15 min)
+premium.webp      4:3  Mockup: capa do kit + 5 capas de bônus + celular
+Depoimentos: prints reais de comentários do Instagram em ../depoimentos/1.webp ... 10.webp
