@@ -124,8 +124,16 @@ h2 .r{color:var(--red)} .dark h2 .r{color:var(--gold)}
 .vpanel img{border-radius:14px;box-shadow:0 20px 40px -20px #000}
 .vpanel h3{font-size:22px;margin-bottom:6px}
 .vpanel p{color:#b5b5b5;margin-bottom:12px}
+.vpanel h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+.vpanel .can{list-style:none;display:grid;gap:6px}
+.vpanel .can li{background:none;border:0;border-radius:0;padding:0 0 0 24px;position:relative;font-size:14.5px;color:#e6e6e6}
+.vpanel .can li::before{content:"✓";position:absolute;left:0;color:#22c55e;font-weight:900}
 .vpanel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.vpanel li.more{background:none;border-style:dashed;color:#999}
 .vpanel li{background:#202024;border:1px solid #333;color:#eee;border-radius:999px;padding:7px 12px;font-size:13px}
+@media(min-width:641px){#vpanel{min-height:330px}}
+.cefr{max-width:680px;margin:22px auto 0;font-size:14px;color:#9d9d9d;border-top:1px solid #2a2a2e;padding-top:18px}
+.cefr b{color:#fff}
 .hint{font-size:14px;color:#9a9a9a;margin-bottom:6px;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
 /* celular */
@@ -211,7 +219,7 @@ h2 .r{color:var(--red)} .dark h2 .r{color:var(--gold)}
 .marq+.marq{margin-top:16px}
 .marq .row{display:flex;gap:16px;width:max-content;animation:run 46s linear infinite}
 .marq.rev .row{animation-direction:reverse}
-.marq:hover .row{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.marq:hover .row{animation-play-state:paused}}
 .ig{width:320px;background:#fff;border:1px solid #e6e6e6;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(0,0,0,.5)}
 .ig .slot{border:0;border-radius:0;aspect-ratio:16/7}
 .ig .slot>img{object-fit:contain;background:#fff}
@@ -278,7 +286,8 @@ footer a{color:#bbb;margin:0 8px}
 .rv.in{opacity:1;transform:none}
 .rl{opacity:0;transform:translateX(-30px);transition:opacity .6s,transform .6s}
 .rl.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rl{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rl{opacity:1;transform:none}
+  .marq .row,.belt .row{animation:run 60s linear infinite!important}.marq.rev .row{animation-direction:reverse!important}.vpanel{animation:fade .4s ease!important}}
 </style>
 </head>
 <body>
@@ -381,6 +390,7 @@ footer a{color:#bbb;margin:0 8px}
     <div class="vols" role="tablist"></div>
     <p class="hint">👆 Toque no volume para ver os conteúdos</p>
     <div id="vpanel"></div>
+    <p class="cefr rv">O Quadro Europeu tem 6 níveis, do A1 ao C2. O kit leva você <b>do zero ao B2</b>, o nível de usuário independente: você conversa sobre a maioria dos assuntos e defende uma opinião. C1 e C2 são níveis de proficiência avançada e ficam fora do kit.</p>
   </div>
 </section>
 
@@ -558,6 +568,7 @@ footer a{color:#bbb;margin:0 8px}
     <h2 class="rv">Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>Preciso saber alemão para começar?</summary><p>Não. O Volume 0 começa pelo alfabeto e pelos sons, sempre com a pronúncia escrita do jeito que o brasileiro lê.</p></details>
+      <details><summary>Vai até o C2?</summary><p>Não. O Quadro Europeu tem 6 níveis (A1 a C2). O kit vai do zero ao B2, o nível de usuário independente. C1 e C2 são níveis de proficiência avançada.</p></details>
       <details><summary>Funciona no celular?</summary><p>Sim. Os mapas abrem no app pelo navegador do celular, do tablet ou do computador. E você também recebe em PDF para imprimir.</p></details>
       <details><summary>O material é físico?</summary><p>Não. É 100% digital e chega no seu e-mail logo após a compra.</p></details>
       <details><summary>O pagamento é mensal?</summary><p>Não. Você paga uma vez só e o acesso é vitalício.</p></details>
@@ -640,17 +651,27 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
 
 // ===== Volumes (dados do app) =====
 var VOL=[
- ['V0','Hallo!',20,'Volume 0 · Sons e Leitura','Ler qualquer palavra em voz alta e saber usar o kit.',['Letras e alfabeto','Sons difíceis','Ritmo e sílaba forte','Primeiras palavras']],
- ['A1','Primeiros Passos',80,'Volume 1 · A1 · Erste Schritte','Se apresentar, usar der/die/das, perguntar e se virar no dia a dia.',['Cumprimentos, números, horas e cores','Artigos, verbos e frase','Palavras do dia a dia','Falar, se virar e revisar']],
- ['A2','No Caminho',80,'Volume 2 · A2 · Auf dem Weg','Contar o que aconteceu, usar os casos e dominar os prefixos dos verbos.',['Passado e verbos','Casos e frase','Palavras por situação','Comunicação e revisão']],
- ['B1','A Ponte',80,'Volume 3 · B1 · Die Brücke','Atravessar o salto do A2 para o B1, com verbo no fim, subordinadas e adjetivos.',['Tempos e formas verbais','Adjetivos, casos e preposições','Conectores e verbo no fim','Vocabulário e expressões','Comunicação e revisão']],
- ['B2','Pista Livre',50,'Volume 4 · B2 · Freie Fahrt','Argumentar, escrever e entender textos mais longos.',['Modos e formas verbais','Hipótese e argumentação','Gramática avançada','Vocabulário e registro','Comunicação e revisão']]];
+ ['V0','Hallo!',20,'Volume 0 · Hallo! Sons e Leitura','O ponto de partida, para quem nunca viu alemão.',
+  ['Ler em voz alta qualquer palavra em alemão','Pronunciar ä, ö, ü, ß e os dois sons do CH','Entender a pronúncia escrita que o kit usa'],
+  ['O alfabeto','Vogais e tremas (ä, ö, ü)','Os dois sons do CH','ei · ie · eu','As consoantes que enganam','Ritmo e sílaba forte','Como ler a pronúncia do kit']],
+ ['A1','Primeiros Passos',80,'Volume 1 · A1 · Erste Schritte','Seu primeiro nível oficial: se virar no dia a dia.',
+  ['Se apresentar, cumprimentar e falar de você','Usar der, die, das sem chutar','Perguntar, pedir no café e entender as respostas','Falar de horas, números e da sua rotina'],
+  ['Apresentar-se','Cumprimentos e despedidas','As horas','Os números de 0 a 100','der · die · das','ein · eine · kein','sein e haben','O verbo na 2ª posição','As perguntas com W','können, müssen, wollen','Os verbos separáveis','Como dizer “não”','Pedindo no café','Falsos amigos']],
+ ['A2','No Caminho',80,'Volume 2 · A2 · Auf dem Weg','Contar o que aconteceu e montar frases mais longas.',
+  ['Contar o que você fez ontem (passado falado)','Usar acusativo e dativo no lugar certo','Ligar ideias com weil e dass','Se virar no médico, nas compras e no transporte'],
+  ['O passado falado (Perfekt)','O dativo','Preposições de duas vias','Quando o verbo vai para o fim','Verbos reflexivos','Comparativo e superlativo','No médico','Compras e roupas','Trem e transporte']],
+ ['B1','A Ponte',80,'Volume 3 · B1 · Die Brücke','O salto do básico para o independente.',
+  ['Dar opinião e contar uma história com detalhes','Usar o “se eu fosse…” (Konjunktiv II)','Juntar frases com orações relativas e conectores','Declinar adjetivos sem travar'],
+  ['O “se eu fosse…” (Konjunktiv II)','As orações relativas','O passado escrito (Präteritum)','Declinação de adjetivos','obwohl × trotzdem','Verbos com preposição','Expressões do dia a dia']],
+ ['B2','Pista Livre',50,'Volume 4 · B2 · Freie Fahrt','O topo do kit: falar com segurança sobre quase tudo.',
+  ['Argumentar, defender uma ideia e ver prós e contras','Usar a voz passiva e o discurso indireto','Escrever textos mais longos e formais','Entender notícias e textos mais longos'],
+  ['A voz passiva','O discurso indireto (Konjunktiv I)','Hipóteses e argumentação','Particípio como adjetivo','Conectores de argumentação','Formal × informal','Expressões idiomáticas']]];
 (function(){
   var box=document.querySelector('.vols'),pan=document.getElementById('vpanel');
   function show(i,b){box.querySelectorAll('.vol').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');var v=VOL[i];
-    pan.innerHTML='<div class="vpanel"><img src="img/capas/'+v[0]+'.webp" alt="Capa do '+v[3]+'" loading="lazy"><div><h3>'+v[3]+'</h3><p><b style="color:#FFCE00">'+v[2]+' mapas</b> · '+v[4]+'</p><ul>'+v[5].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul></div></div>'}
+    pan.innerHTML='<div class="vpanel"><img src="img/capas/'+v[0]+'.webp" alt="Capa do '+v[3]+'" loading="lazy"><div><h3>'+v[3]+'</h3><p><b style="color:#FFCE00">'+v[2]+' mapas</b> · '+v[4]+'</p><h4>Ao terminar, você consegue:</h4><ol class="can">'+v[5].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><h4>Exemplos de mapas:</h4><ul>'+v[6].map(function(s){return '<li>'+s+'</li>'}).join('')+'<li class="more">e mais…</li></ul></div></div>'}
   VOL.forEach(function(v,i){var b=document.createElement('button');b.className='vol';b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+v[0]+'</b><span>'+v[1]+'</span><small>'+v[2]+' mapas</small>';b.onclick=function(){show(i,b)};box.appendChild(b);if(i===0)show(i,b)});
-  var cur=0,auto=setInterval(function(){cur=(cur+1)%VOL.length;show(cur,box.children[cur])},3200);
+  var cur=0,auto=setInterval(function(){cur=(cur+1)%VOL.length;show(cur,box.children[cur])},5000);
   box.addEventListener('click',function(){clearInterval(auto)});
 })();
 
