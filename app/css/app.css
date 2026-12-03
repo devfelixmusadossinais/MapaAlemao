@@ -171,3 +171,13 @@ img { display: block; max-width: 100%; }
   .ztools .round, .lbar .round { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* títulos planejados, trilha e revisão */
+.row .tit small { display: block; font-size: 10.5px; color: #a3a3a0; margin-top: 1px; }
+.row.soon .tit b { color: #8d8d8a; font-weight: 500; } .row.soon .tit { color: #a3a3a0; }
+.rev { font-style: normal; color: var(--pink); font-weight: 600; }
+.modo { display: flex; gap: 6px; background: #eeeeea; border-radius: 16px; padding: 4px; margin-top: 16px; }
+.modo button { flex: 1; padding: 9px; border-radius: 13px; font-weight: 600; color: var(--muted); }
+.modo button.on { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(25,36,81,.1); }
+.modo-dica { margin: 10px 4px 0; font-size: 12px; }
+.revisar { display: flex; align-items: center; gap: 10px; margin: 0 14px; padding: 11px 14px; border-radius: 16px; background: #fff7dd; color: #6b5200; font-weight: 600; text-align: left; }

@@ -119,5 +119,21 @@ window.MAPAS_LIBERADOS = {
  "A1·80": {
   "de": "Mein Lernweg A1",
   "pt": "Mapa geral do A1"
+ },
+ "V0·08": {
+  "de": "R · Ü · Ö · CH",
+  "pt": "Os 4 sons que travam o brasileiro"
+ },
+ "A2·40": {
+  "de": "Die vier Fälle",
+  "pt": "Os 4 casos numa folha"
+ },
+ "A2·12": {
+  "de": "Vorsilben",
+  "pt": "Os prefixos dos verbos"
+ },
+ "B1·62": {
+  "de": "Von A2 zu B1",
+  "pt": "A travessia do A2 para o B1"
  }
 };

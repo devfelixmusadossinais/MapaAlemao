@@ -1,7 +1,8 @@
 /* Aplicativo estático. O login por e-mail e a liberação de extras são locais (conveniência de entrega), não autenticação de servidor. */
 (() => {
   'use strict';
-  const cfg = window.APP_CONFIG, EST = window.ESTRUTURA, LIB = window.MAPAS_LIBERADOS || {};
+  const cfg = window.APP_CONFIG, EST = window.ESTRUTURA, LIB = window.MAPAS_LIBERADOS || {}, TIT = window.TITULOS || {};
+  const TIPOS = { s: 'Sons', g: 'Gramática', v: 'Vocabulário', c: 'Situação', b: 'Para brasileiro', r: 'Revisão', k: 'Guia' }, DIAS = [1, 3, 7, 21];
   const app = document.querySelector('#app'), overlay = document.querySelector('#overlay');
   const store = {
     get(k, f = null) { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } },
@@ -21,15 +22,25 @@
   // ---------- dados ----------
   const TODOS = [], POR = {};
   EST.forEach(v => { v.total = 0; v.blocos.forEach(b => { b.mapas = []; for (let n = b.de; n <= b.ate; n++) {
-    const cod = `${v.id}·${pad(n)}`, l = LIB[cod];
-    const m = { cod, slug: cod.replace('·', '-'), vol: v, bloco: b, ok: !!l, de: l?.de || '', pt: l?.pt || '' };
+    const cod = `${v.id}·${pad(n)}`, l = LIB[cod], [pde, ppt, ptp] = ((TIT[v.id] || [])[n - 1] || '').split('|');
+    const m = { cod, slug: cod.replace('·', '-'), vol: v, bloco: b, ok: !!l, de: pde || l?.de || '', pt: ppt || l?.pt || '', tipo: TIPOS[ptp] || '' };
     TODOS.push(m); POR[m.slug] = m; b.mapas.push(m); v.total++;
   } }); });
   const LIBERADOS = TODOS.filter(m => m.ok);
   const incompleto = LIBERADOS.length < TODOS.length;
-  let email = store.get('email', ''), feitos = new Set(store.get('feitos', [])), granted = new Set(store.get('acessos', []));
+  let email = store.get('email', ''), feitos = new Set(store.get('feitos', [])), granted = new Set(store.get('acessos', [])), datas = store.get('datas', {});
   const img = m => `files/mapas/${m.slug}.webp`, thumb = m => `files/thumbs/${m.slug}.webp`;
   const feitosEm = lista => lista.filter(m => feitos.has(m.cod)).length;
+  const devida = m => { const d = datas[m.cod]; return !!d && feitos.has(m.cod) && d.n < DIAS.length && Date.now() >= d.t + DIAS[d.n] * 864e5; };
+  const pendentes = () => LIBERADOS.filter(devida);
+  // Trilha de estudo: o primeiro bloco em ordem, depois os outros intercalados; o mapa geral do volume fica por último.
+  function trilha(v) {
+    if (v.blocos.length < 3 || v.id === 'V0') return v.blocos.flatMap(b => b.mapas);
+    const [b1, ...resto] = v.blocos, fim = resto[resto.length - 1].mapas[resto[resto.length - 1].mapas.length - 1];
+    const meio = resto.flatMap((b, bi) => b.mapas.filter(m => m !== fim).map((m, i, a) => ({ m, f: (i + .5) / a.length, bi })));
+    meio.sort((x, y) => x.f - y.f || x.bi - y.bi);
+    return [...b1.mapas, ...meio.map(x => x.m), fim];
+  }
   const liberado = x => cfg.liberarExtras || granted.has(x.id);
 
   function consumeGrants() {
@@ -61,12 +72,12 @@
   function sheet(titulo, texto, botao = '') {
     overlay.innerHTML = `<div class="modal-bg" data-close><section class="modal" role="dialog" aria-modal="true"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p><div class="modal-actions">${botao}<button class="plain" data-close>Fechar</button></div></section></div>`;
   }
-  const semMapa = cod => sheet(`${cod} · Em atualização`, cfg.aviso);
+  const semMapa = cod => { const m = TODOS.find(x => x.cod === cod); sheet(m && m.de ? `${cod} · ${m.de}` : `${cod} · Em atualização`, cfg.aviso); };
 
   function linhaMapa(m) {
     const f = feitos.has(m.cod);
-    if (!m.ok) return `<button class="row soon" type="button" data-soon="${m.cod}"><span class="cod">${m.cod}</span><span class="tit"><em>Em atualização</em></span>${icon('clock')}</button>`;
-    return `<a class="row ${f ? 'done' : ''}" href="#/mapa/${m.slug}"><span class="cod" style="--c:${m.vol.cor}">${m.cod}</span><span class="tit"><b>${esc(m.de)}</b> = ${esc(m.pt)}</span>${f ? `<span class="tick">${icon('check')}</span>` : icon('next')}</a>`;
+    if (!m.ok) return `<button class="row soon" type="button" data-soon="${m.cod}"><span class="cod">${m.cod}</span><span class="tit">${m.de ? `<b>${esc(m.de)}</b> = ${esc(m.pt)}` : '<em>Em atualização</em>'}<small>${m.tipo ? m.tipo + ' · ' : ''}Em atualização</small></span>${icon('clock')}</button>`;
+    return `<a class="row ${f ? 'done' : ''}" href="#/mapa/${m.slug}"><span class="cod" style="--c:${m.vol.cor}">${m.cod}</span><span class="tit"><b>${esc(m.de)}</b> = ${esc(m.pt)}<small>${m.tipo}${devida(m) ? ' · <i class="rev">revisar hoje</i>' : ''}</small></span>${f ? `<span class="tick">${icon('check')}</span>` : icon('next')}</a>`;
   }
   function capa(x, tipo) {
     const src = `files/capas/${tipo === 'bonus' ? 'bonus' : 'extra'}-${x.id}.webp`, travado = tipo === 'extra' && !liberado(x);
@@ -87,7 +98,7 @@
   }
 
   function home() {
-    const ultimo = POR[store.get('ultimo', '')], feitosN = feitos.size;
+    const ultimo = POR[store.get('ultimo', '')], feitosN = feitos.size, rev = pendentes();
     const h = new Date().getHours(), oi = h < 12 ? 'Guten Morgen!' : h < 18 ? 'Guten Tag!' : 'Guten Abend!';
     const corpo = `
       <section class="section"><article class="principal"><img src="files/capas/kit.webp" alt="Capa do kit" width="300" height="400">
@@ -95,6 +106,7 @@
         <div class="stats"><div><b>${TODOS.length}</b><span>mapas</span></div><div><b>${EST.length}</b><span>volumes</span></div><div><b>${feitosN}</b><span>feitos</span></div></div>
         <a class="btn" href="#/mapas">${icon('map')} Escolher meu nível</a></div></article>${aviso()}</section>
       ${ultimo && ultimo.ok ? `<section class="section"><div class="section-head"><h2>Continuar de onde parou</h2></div><a class="continuar" href="#/mapa/${ultimo.slug}"><img src="${thumb(ultimo)}" alt="" loading="lazy"><div><span class="cod" style="--c:${ultimo.vol.cor}">${ultimo.cod}</span><h3>${esc(ultimo.de)}</h3><small>${esc(ultimo.pt)}</small></div>${icon('next')}</a></section>` : ''}
+      ${rev.length ? `<section class="section"><div class="section-head"><div><h2>Para revisar hoje</h2><p>Rever em 1, 3, 7 e 21 dias fixa mais do que reler tudo de uma vez.</p></div></div><div class="rows card">${rev.slice(0, 5).map(linhaMapa).join('')}</div>${rev.length > 5 ? `<small class="muted">e mais ${rev.length - 5}</small>` : ''}</section>` : ''}
       <section class="section"><div class="section-head"><div><h2>Volumes</h2><p>Escolha por onde começar.</p></div><a href="#/progresso">Ver progresso ›</a></div>
         <div class="vols">${EST.map(v => `<a class="vol" href="#/mapas/${v.id}"><img src="files/capas/${v.id}.webp" alt="" loading="lazy" width="300" height="400"><h3>${esc(v.curto)}</h3><small>${v.total} mapas · ${feitosEm(TODOS.filter(m => m.vol === v))} feitos</small>${barra(feitosEm(TODOS.filter(m => m.vol === v)), v.total, v.cor)}</a>`).join('')}</div></section>
       <section class="section"><div class="section-head"><div><h2>Seus bônus</h2><p>Presentes que vieram com o seu kit.</p></div><a href="#/bonus">Ver todos ›</a></div>${grade(cfg.bonus, 'bonus')}</section>
@@ -108,13 +120,19 @@
     store.set('volume', v.id);
     const todosV = TODOS.filter(m => m.vol === v), libV = todosV.filter(m => m.ok).length, fV = feitosEm(todosV);
     const aberto = v.blocos.find(b => b.mapas.some(m => m.ok)) || v.blocos[0];
+    const modo = store.get('modo', 'bloco'), tr = trilha(v), etapas = [];
+    for (let i = 0; i < tr.length; i += 10) etapas.push(tr.slice(i, i + 10));
+    const etAberta = Math.max(0, etapas.findIndex(e => e.some(m => m.ok && !feitos.has(m.cod))));
     const corpo = `
       <div class="tabs" role="tablist">${EST.map(x => `<a role="tab" href="#/mapas/${x.id}" class="${x === v ? 'on' : ''}" style="--c:${x.cor}" ${x === v ? 'aria-selected="true"' : ''}>${x.aba}</a>`).join('')}</div>
       <article class="volhead" style="--c:${v.cor}"><img src="files/capas/${v.id}.webp" alt="" width="300" height="400"><div><div class="eyebrow">${v.total} MAPAS</div><h2>${esc(v.nome)}</h2><p>${esc(v.objetivo)}</p>
         ${barra(fV, v.total, v.cor)}<small>${fV} de ${v.total} feitos · ${libV} já liberados</small></div></article>
       ${libV < v.total ? aviso() : ''}
+      <div class="modo"><button type="button" data-modo="bloco" class="${modo === 'bloco' ? 'on' : ''}">Por bloco</button><button type="button" data-modo="trilha" class="${modo === 'trilha' ? 'on' : ''}">Trilha de estudo</button></div>
+      ${modo === 'trilha' ? `<p class="muted modo-dica">Ordem sugerida: alterna gramática, vocabulário e situação, com revisão no caminho. Cada etapa tem 10 mapas.</p><div class="acc">${etapas.map((e, i) => { const lib = e.filter(m => m.ok).length, fe = feitosEm(e);
+        return `<details ${i === etAberta ? 'open' : ''}><summary><span class="bn" style="--c:${v.cor}">${i + 1}</span><span class="bt"><b>Etapa ${i + 1}</b><small>${e.length} mapas · ${lib} liberados · ${fe} feitos</small></span>${icon('next')}</summary><div class="rows">${e.map(linhaMapa).join('')}</div></details>`; }).join('')}</div>` : `
       <div class="acc">${v.blocos.map(b => { const lib = b.mapas.filter(m => m.ok).length, fb = feitosEm(b.mapas);
-        return `<details ${b === aberto ? 'open' : ''}><summary><span class="bn" style="--c:${v.cor}">${b.n}</span><span class="bt"><b>${esc(b.nome)}</b><small>${b.mapas.length} mapas · ${lib} liberados · ${fb} feitos</small></span>${icon('next')}</summary><div class="rows">${b.mapas.map(linhaMapa).join('')}</div></details>`; }).join('')}</div>`;
+        return `<details ${b === aberto ? 'open' : ''}><summary><span class="bn" style="--c:${v.cor}">${b.n}</span><span class="bt"><b>${esc(b.nome)}</b><small>${b.mapas.length} mapas · ${lib} liberados · ${fb} feitos</small></span>${icon('next')}</summary><div class="rows">${b.mapas.map(linhaMapa).join('')}</div></details>`; }).join('')}</div>`}`;
     shell('mapas', '<h1>Mapas por nível</h1>', 'Escolha o volume e abra o bloco que quer estudar.', corpo);
   }
 
@@ -131,6 +149,7 @@
       <footer class="lfoot">${ant ? `<a class="btn ghost" href="#/mapa/${ant.slug}">${icon('back')}<span>Anterior</span></a>` : '<span class="btn ghost off">' + icon('back') + '<span>Anterior</span></span>'}
         <button class="btn ${f ? 'feito' : ''}" data-feito="${m.cod}">${icon('check')}<span>${f ? 'Feito!' : 'Marcar como feito'}</span></button>
         ${prox ? `<a class="btn ghost" href="#/mapa/${prox.slug}"><span>Próximo</span>${icon('next')}</a>` : '<span class="btn ghost off"><span>Próximo</span>' + icon('next') + '</span>'}</footer>
+      ${devida(m) ? `<button class="revisar" type="button" data-revisei="${m.cod}">${icon('clock')}<span>Hora de revisar: faça o exercício sem olhar o gabarito e toque aqui</span></button>` : ''}
       <p class="ldica">Toque duas vezes no mapa para ampliar. Use + e − para ajustar o zoom.</p></div>`;
     window.scrollTo(0, 0); zoomSetup();
   }
@@ -160,7 +179,7 @@
   function resultados(q) {
     const n = normalize(q).trim(), c = soLetras(q);
     if (!n) return '<p class="muted center">Digite um código (ex.: A1·67, a1 67 ou a167) ou parte do título.</p>';
-    const achou = TODOS.filter(m => (c && soLetras(m.cod).includes(c)) || (m.ok && (normalize(m.de).includes(n) || normalize(m.pt).includes(n))));
+    const achou = TODOS.filter(m => (c && soLetras(m.cod).includes(c)) || normalize(m.de).includes(n) || normalize(m.pt).includes(n));
     if (!achou.length) return '<p class="muted center">Nenhum mapa encontrado. Tente o código (A1·67) ou outra palavra.</p>';
     achou.sort((a, b) => b.ok - a.ok);
     return `<small class="muted">${achou.length} resultado${achou.length > 1 ? 's' : ''}</small><div class="rows card">${achou.slice(0, 60).map(linhaMapa).join('')}</div>`;
@@ -214,11 +233,13 @@
   });
   document.addEventListener('focusin', e => { if (e.target.matches('[data-busca] input') && rota().partes[0] !== 'buscar') go('buscar?q='); });
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-logout],[data-soon],[data-item],[data-indisponivel],[data-close],[data-feito],[data-zoom],[data-full]');
+    const t = e.target.closest('[data-logout],[data-soon],[data-item],[data-indisponivel],[data-close],[data-feito],[data-zoom],[data-full],[data-modo],[data-revisei]');
     if (!t) return;
     if (t.matches('[data-close]')) { if (e.target === t || t.matches('button')) overlay.innerHTML = ''; return; }
     if (t.matches('[data-logout]')) { email = ''; store.remove('email'); return render(); }
     if (t.matches('[data-soon]')) return semMapa(t.dataset.soon);
+    if (t.matches('[data-modo]')) { store.set('modo', t.dataset.modo); const y = window.scrollY; render(); return window.scrollTo(0, y); }
+    if (t.matches('[data-revisei]')) { const d = datas[t.dataset.revisei]; if (d) { d.n++; store.set('datas', datas); } return t.remove(); }
     if (t.matches('[data-indisponivel]')) return sheet('No momento não está disponível', 'Este conteúdo ainda não está à venda. Volte em breve.');
     if (t.matches('[data-item]')) {
       const [tipo, id] = t.dataset.item.split(':'), x = (tipo === 'bonus' ? cfg.bonus : cfg.extras).find(y => y.id === id);
@@ -226,7 +247,7 @@
       return sheet(x.titulo + ' · Em atualização', cfg.aviso);
     }
     if (t.matches('[data-feito]')) {
-      const c = t.dataset.feito; feitos.has(c) ? feitos.delete(c) : feitos.add(c); store.set('feitos', [...feitos]);
+      const c = t.dataset.feito; if (feitos.has(c)) { feitos.delete(c); delete datas[c]; } else { feitos.add(c); datas[c] = { t: Date.now(), n: 0 }; } store.set('feitos', [...feitos]); store.set('datas', datas);
       const f = feitos.has(c); t.classList.toggle('feito', f); t.querySelector('span').textContent = f ? 'Feito!' : 'Marcar como feito'; return;
     }
     const v = document.querySelector('#viewer');
