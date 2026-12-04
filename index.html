@@ -499,6 +499,10 @@ footer a{color:#bbb;margin:0 8px}
 .nopair span{background:#fff1f1;border:1px solid #fecaca;border-radius:12px;padding:10px 8px;text-align:center}
 .nopair b{display:block;color:var(--red);font-size:13px;line-height:1.25}
 .nopair small{display:block;color:#9b5555;font-size:11.5px;margin-top:3px}
+
+/* v22: vagas no popup */
+#up .vg{margin:8px 0 2px;background:#fff1f1;border:1px solid #fecaca;color:#b91c1c;font:700 13px/1.35 Inter,sans-serif;padding:6px 10px;border-radius:10px;text-align:center}
+#up .vg b{display:inline-block;font-size:17px;color:#dd0000;margin:0 1px}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -808,6 +812,7 @@ footer a{color:#bbb;margin:0 8px}
         <li><span>150 Expressões do Alemão Real</span><em>R$ 27</em></li>
         <li class="pe"><span>📊 Painel de Evolução no app</span><em>incluso</em></li>
       </ul>
+      <p class="vg" id="vg"></p>
       <p class="mp">Era <s>R$ 282</s> · hoje <s>R$ 37</s> · para você<b>R$ 27</b></p>
       <a class="btn green ubtn" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=CWRKSV0">Quero o Premium por R$ 27</a>
       <a class="no" href="https://checkout.wiven.com.br/checkout/cmx7w9wxy20ck01pwcqpu2ppt?offer=Y421TYV">Não, só quero os 100 mapas por R$ 10</a>
@@ -917,34 +922,26 @@ document.querySelectorAll('.marq').forEach(function(m){
 var up=document.getElementById('up'),lb=document.getElementById('lb');
 function openO(o){o.classList.add('on');document.body.style.overflow='hidden'}
 function closeO(o){o.classList.remove('on');document.body.style.overflow=''}
-var upTok=0;
 document.querySelector('[data-basico]').addEventListener('click',function(){
-  var tok=++upTok,ld=document.getElementById('uld'),m=document.getElementById('upm');
-  var cgn=document.getElementById('cgn'),num=document.getElementById('cgnum'),cgp=document.getElementById('cgp');
-  // posição SIMULADA e fixa (decisão do Lucas): todo mundo vê a 30ª
-  var nPos=30,done=false;
-  function mostrar(){
-    if(done||tok!==upTok)return;done=true;
-    m.hidden=true;ld.hidden=false;cgn.hidden=!nPos;document.getElementById('cgtop').hidden=!nPos;
-    cgp.innerHTML=nPos?'a querer comprar o mapa. Por isso ganhou um <span>desconto especial</span>.':'Você iniciou a compra do mapa. Por isso ganhou um <span>desconto especial</span>.';
-    openO(up);
-    ld.animate([{transform:'scale(.75)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
-    ld.querySelector('.cgico').animate([{transform:'rotate(-14deg) scale(1)'},{transform:'rotate(14deg) scale(1.18)'},{transform:'rotate(-14deg) scale(1)'}],{duration:700,iterations:3,easing:'ease-in-out'});
-    if(nPos){var t0=Date.now(),D=Math.min(900,300+nPos*20);(function c(){var p=Math.min((Date.now()-t0)/D,1);num.textContent=Math.max(1,Math.round(nPos*p));if(p<1)requestAnimationFrame(c)})();
-      cgn.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:560,delay:200,fill:'backwards',easing:'ease-out'})}
-    var box=ld.querySelector('.cgconf'),cor=['#DD0000','#FFCE00','#ffffff','#000000'];box.innerHTML='';
-    for(var k=0;k<26;k++){var i=document.createElement('i');i.style.left=(Math.random()*100)+'%';i.style.background=cor[k%4];box.appendChild(i);
-      i.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(420px) rotate('+(360+Math.random()*360)+'deg)',opacity:0}],{duration:1500+Math.random()*1000,delay:Math.random()*500,easing:'ease-in',fill:'forwards'})}
-    var abrir=function(){if(tok!==upTok||!up.classList.contains('on')||ld.hidden)return;ld.hidden=true;m.hidden=false;
-      m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
-      [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
-      var bt=m.querySelector('.ubtn');bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
-    };
-    var tm=setTimeout(abrir,5800);
-    document.getElementById('cgbtn').onclick=function(){clearTimeout(tm);abrir()};
-  }
-  mostrar();
+  // abre direto a oferta (sem tela de Parabéns) e liga as vagas
+  var ld=document.getElementById('uld'),m=document.getElementById('upm');
+  ld.hidden=true;m.hidden=false;openO(up);vagas();
+  m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
+  [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
+  var bt=m.querySelector('.ubtn');if(!bt._p)bt._p=bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
 });
+// Vagas do preço promocional (simulado, por navegador): começa em 5 no 1º clique,
+// cai para 4, 3 e 2 dentro de 2 min, chega em 1 aos 5 min e fica em 1.
+var VG=[[0,5],[35,4],[75,3],[115,2],[300,1]],vgT=null;
+function vagas(){
+  var t0=0;try{t0=+localStorage.getItem('vg_ini')||0}catch(e){}
+  if(!t0||Date.now()-t0>864e5){t0=Date.now();try{localStorage.setItem('vg_ini',t0)}catch(e){}}
+  var el=document.getElementById('vg'),last=0;clearInterval(vgT);
+  function tick(){var s=(Date.now()-t0)/1000,n=5;VG.forEach(function(v){if(s>=v[0])n=v[1]});
+    if(n!==last){el.innerHTML=n>1?'🔥 Preço promocional do Premium para as próximas <b>'+n+'</b> pessoas':'🔥 Preço promocional do Premium só para mais <b>1</b> pessoa';
+      if(last)el.querySelector('b').animate([{transform:'scale(1.8)',color:'#000'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'});last=n}
+    if(n===1)clearInterval(vgT)}
+  tick();vgT=setInterval(tick,1000)}
 document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-close'))closeO(o)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(closeO)});
 document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom]');if(!z)return;lb.querySelector('img').src=z.dataset.zoom;openO(lb)});

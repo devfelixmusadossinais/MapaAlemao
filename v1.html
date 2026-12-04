@@ -487,6 +487,10 @@ footer a{color:#bbb;margin:0 8px}
 .nopair span{background:#fff1f1;border:1px solid #fecaca;border-radius:12px;padding:10px 8px;text-align:center}
 .nopair b{display:block;color:var(--red);font-size:13px;line-height:1.25}
 .nopair small{display:block;color:#9b5555;font-size:11.5px;margin-top:3px}
+
+/* v22: vagas no popup */
+#up .vg{margin:8px 0 2px;background:#fff1f1;border:1px solid #fecaca;color:#b91c1c;font:700 13px/1.35 Inter,sans-serif;padding:6px 10px;border-radius:10px;text-align:center}
+#up .vg b{display:inline-block;font-size:17px;color:#dd0000;margin:0 1px}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -793,6 +797,7 @@ footer a{color:#bbb;margin:0 8px}
         <li><span>150 Expressões do Alemão Real</span><em>R$ 27</em></li>
         <li class="pe"><span>📊 Painel de Evolução no app</span><em>incluso</em></li>
       </ul>
+      <p class="vg" id="vg"></p>
       <p class="mp">Era <s>R$ 49,90</s> · hoje por<b>R$ 37</b></p>
       <a class="btn green ubtn" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=RD8R3AQ">Quero o Premium por R$ 37</a>
       <a class="no" href="https://checkout.wiven.com.br/checkout/cmx7vehhb1e5r01oav9hqg29v?offer=RYDGR0H">Não, quero só o Básico de R$ 27</a>
@@ -903,28 +908,25 @@ var up=document.getElementById('up'),lb=document.getElementById('lb');
 function openO(o){o.classList.add('on');document.body.style.overflow='hidden'}
 function closeO(o){o.classList.remove('on');document.body.style.overflow=''}
 document.querySelector('[data-basico]').addEventListener('click',function(){
-  var ld=document.getElementById('uld'),m=document.getElementById('upm'),bar=document.getElementById('ubar'),tx=document.getElementById('uldt'),ring=ld.querySelector('.ring');
-  var uw=ld.querySelector('.uw'),cg=ld.querySelector('.ucg');
-  // posição real do dia (função do Netlify); sem resposta, mostra o texto sem número
-  var cgp=cg.querySelector('p'),nPos=0,hoje=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
-  try{var sv=JSON.parse(sessionStorage.getItem('pos_compra')||'null');if(sv&&sv.d===hoje)nPos=sv.n}catch(e){}
-  if(!nPos&&window.fetch){fetch('/api/clique',{method:'POST'}).then(function(r){return r.json()}).then(function(j){if(j&&j.n>0){nPos=j.n;try{sessionStorage.setItem('pos_compra',JSON.stringify({d:hoje,n:nPos}))}catch(e){}}}).catch(function(){})}
-  cgp.innerHTML='Você iniciou o processo de compra e, por conta disso, recebeu uma <span>oferta especial</span>.';
-  ld.hidden=false;m.hidden=true;uw.hidden=false;cg.hidden=true;bar.style.width='0';tx.textContent='Iniciando sua compra…';openO(up);
-  var spin=ring.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:800,iterations:Infinity});
-  var t0=Date.now(),T=1300,msgs=['Iniciando sua compra…','Verificando ofertas…'];
-  (function f(){var p=Math.min((Date.now()-t0)/T,1);bar.style.width=(p*100)+'%';tx.textContent=msgs[p<.55?0:1];
-    if(p<1){requestAnimationFrame(f);return}
-    if(nPos)cgp.innerHTML='Você foi a <b class="pos">'+nPos+'ª</b> pessoa hoje a iniciar o processo de compra. Por conta disso, você recebeu uma <span>oferta especial</span>.';
-    spin.cancel();uw.hidden=true;cg.hidden=false;
-    cg.animate([{transform:'scale(.7)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});
-    cg.querySelector('.ucgi').animate([{transform:'rotate(-14deg) scale(1)'},{transform:'rotate(14deg) scale(1.15)'},{transform:'rotate(-14deg) scale(1)'}],{duration:700,iterations:3,easing:'ease-in-out'});
-    setTimeout(function(){ld.hidden=true;m.hidden=false;
-      m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
-      [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
-      var bt=m.querySelector('.ubtn');bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
-    },2600)})();
+  // abre direto a oferta (sem tela de Parabéns) e liga as vagas
+  var ld=document.getElementById('uld'),m=document.getElementById('upm');
+  ld.hidden=true;m.hidden=false;openO(up);vagas();
+  m.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'});
+  [].forEach.call(m.querySelectorAll('.ugain li'),function(li,k){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:350,delay:300+k*110,fill:'backwards',easing:'ease-out'})});
+  var bt=m.querySelector('.ubtn');if(!bt._p)bt._p=bt.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:1100,delay:1100,iterations:Infinity,easing:'ease-in-out'});
 });
+// Vagas do preço promocional (simulado, por navegador): começa em 5 no 1º clique,
+// cai para 4, 3 e 2 dentro de 2 min, chega em 1 aos 5 min e fica em 1.
+var VG=[[0,5],[35,4],[75,3],[115,2],[300,1]],vgT=null;
+function vagas(){
+  var t0=0;try{t0=+localStorage.getItem('vg_ini')||0}catch(e){}
+  if(!t0||Date.now()-t0>864e5){t0=Date.now();try{localStorage.setItem('vg_ini',t0)}catch(e){}}
+  var el=document.getElementById('vg'),last=0;clearInterval(vgT);
+  function tick(){var s=(Date.now()-t0)/1000,n=5;VG.forEach(function(v){if(s>=v[0])n=v[1]});
+    if(n!==last){el.innerHTML=n>1?'🔥 Preço promocional do Premium para as próximas <b>'+n+'</b> pessoas':'🔥 Preço promocional do Premium só para mais <b>1</b> pessoa';
+      if(last)el.querySelector('b').animate([{transform:'scale(1.8)',color:'#000'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'});last=n}
+    if(n===1)clearInterval(vgT)}
+  tick();vgT=setInterval(tick,1000)}
 document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o||e.target.hasAttribute('data-close'))closeO(o)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(closeO)});
 document.addEventListener('click',function(e){var z=e.target.closest('[data-zoom]');if(!z)return;lb.querySelector('img').src=z.dataset.zoom;openO(lb)});
