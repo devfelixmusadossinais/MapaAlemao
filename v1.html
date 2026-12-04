@@ -488,7 +488,9 @@ footer a{color:#bbb;margin:0 8px}
 .nopair b{display:block;color:var(--red);font-size:13px;line-height:1.25}
 .nopair small{display:block;color:#9b5555;font-size:11.5px;margin-top:3px}
 
-/* v22: vagas no popup */
+/* v22: vagas no popup; aviso lateral quando a vaga cai */
+.vgt{position:fixed;top:14px;left:10px;z-index:130;max-width:230px;white-space:nowrap;background:#111;color:#fff;border-left:5px solid var(--gold);padding:11px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);font:600 13.5px/1.4 Inter,sans-serif}
+.vgt b{color:var(--gold);font-size:16px}
 #up .vg{margin:8px 0 2px;background:#fff1f1;border:1px solid #fecaca;color:#b91c1c;font:700 13px/1.35 Inter,sans-serif;padding:6px 10px;border-radius:10px;text-align:center}
 #up .vg b{display:inline-block;font-size:17px;color:#dd0000;margin:0 1px}
 </style>
@@ -743,7 +745,7 @@ footer a{color:#bbb;margin:0 8px}
       <details><summary>O material é físico?</summary><p>Não. É 100% digital e chega no seu e-mail logo após a compra.</p></details>
       <details><summary>O pagamento é mensal?</summary><p>Não. Você paga uma vez só e o acesso é vitalício.</p></details>
       <details><summary>Qual a diferença entre o Básico e o Premium?</summary><p>O Básico tem só os +300 mapas visuais, para ler no app e imprimir. O Premium tem os mapas, o Painel de Evolução no app (progresso por volume, revisão no dia certo e os temas que ainda não fixaram) e os 5 bônus: Biblioteca Lesen Leicht, Alemão Para Usar Hoje, Schritt für Schritt, 100 Verbos com Prefixo e 150 Expressões do Alemão Real.</p></details>
-      <details><summary>Tenho garantia?</summary><p>Sim. Você tem 7 dias para testar. Se não for para você, pede o reembolso de 100%.</p></details>
+      <details><summary>Tenho garantia?</summary><p>Sim. Você tem 7 dias para testar. Se não for para você, peça o reembolso de 100%.</p></details>
     </div>
   </div>
 </section>
@@ -775,6 +777,7 @@ footer a{color:#bbb;margin:0 8px}
 
 <div class="sticky" id="sticky"><div class="p">R$ 27<small>a partir de · pagamento único</small></div><a class="btn" href="#planos">Ver planos</a></div>
 
+<div class="vgt" id="vgt" role="status" aria-live="polite" hidden></div>
 <!-- POPUP: quem clica no Básico (carregamento > oferta desbloqueada) -->
 <div class="ov" id="up" role="dialog" aria-modal="true" aria-labelledby="up-t">
   <div class="uld" id="uld">
@@ -918,12 +921,18 @@ document.querySelector('[data-basico]').addEventListener('click',function(){
 // Vagas do preço promocional (simulado, por navegador): começa em 5 no 1º clique,
 // cai para 4, 3 e 2 dentro de 2 min, chega em 1 aos 5 min e fica em 1.
 var VG=[[0,5],[35,4],[75,3],[115,2],[300,1]],vgT=null;
+function vgToast(n){var t=document.getElementById('vgt');
+  t.innerHTML=n>1?'⚠️ Restam só <b>'+n+'</b> vagas!':'⚠️ Resta só <b>1</b> vaga!';
+  t.hidden=false;clearTimeout(t._h);
+  t.animate([{transform:'translateX(-120%)',opacity:0},{transform:'translateX(6%)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:500,easing:'ease-out'});
+  t._h=setTimeout(function(){t.animate([{transform:'none',opacity:1},{transform:'translateX(-120%)',opacity:0}],{duration:400,easing:'ease-in'}).onfinish=function(){t.hidden=true}},4000)}
 function vagas(){
   var t0=0;try{t0=+localStorage.getItem('vg_ini')||0}catch(e){}
   if(!t0||Date.now()-t0>864e5){t0=Date.now();try{localStorage.setItem('vg_ini',t0)}catch(e){}}
   var el=document.getElementById('vg'),last=0;clearInterval(vgT);
   function tick(){var s=(Date.now()-t0)/1000,n=5;VG.forEach(function(v){if(s>=v[0])n=v[1]});
     if(n!==last){el.innerHTML=n>1?'🔥 Preço promocional do Premium para as próximas <b>'+n+'</b> pessoas':'🔥 Preço promocional do Premium só para mais <b>1</b> pessoa';
+      if(last)vgToast(n);
       if(last)el.querySelector('b').animate([{transform:'scale(1.8)',color:'#000'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'});last=n}
     if(n===1)clearInterval(vgT)}
   tick();vgT=setInterval(tick,1000)}
