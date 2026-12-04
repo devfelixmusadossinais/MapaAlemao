@@ -16,7 +16,7 @@
   const money = n => new Intl.NumberFormat(cfg.localidade, { style: 'currency', currency: cfg.moeda }).format(n);
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-  const paths = { home: 'M3 10 12 3l9 7 M5 9v12h5v-7h4v7h5V9', map: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14', chart: 'M4 20V10 M10 20V4 M16 20v-8 M22 20H2', gift: 'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C4 9 5 1 9 4l3 4c8 1 7-7 3-4z', search: 'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0', shop: 'M5 7h14l1 14H4z M9 8V5a3 3 0 0 1 6 0v3', exit: 'M10 4H4v16h6 M8 12h13 M17 8l4 4-4 4', back: 'M14 6l-6 6 6 6', next: 'M10 6l6 6-6 6', lock: 'M6 10h12v11H6z M8 10V6a4 4 0 0 1 8 0v4', check: 'M5 12l5 5 9-10', clock: 'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0', plus: 'M12 5v14 M5 12h14', minus: 'M5 12h14', full: 'M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5', phone: 'M7 2h10v20H7z M11 19h2', down: 'M12 3v12 M8 11l4 4 4-4 M5 19h14' };
+  const paths = { down: 'M12 3v12 M7 10l5 5 5-5 M4 21h16', home: 'M3 10 12 3l9 7 M5 9v12h5v-7h4v7h5V9', map: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14', chart: 'M4 20V10 M10 20V4 M16 20v-8 M22 20H2', gift: 'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C4 9 5 1 9 4l3 4c8 1 7-7 3-4z', search: 'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0', shop: 'M5 7h14l1 14H4z M9 8V5a3 3 0 0 1 6 0v3', exit: 'M10 4H4v16h6 M8 12h13 M17 8l4 4-4 4', back: 'M14 6l-6 6 6 6', next: 'M10 6l6 6-6 6', lock: 'M6 10h12v11H6z M8 10V6a4 4 0 0 1 8 0v4', check: 'M5 12l5 5 9-10', clock: 'M12 7v5l3 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0', plus: 'M12 5v14 M5 12h14', minus: 'M5 12h14', full: 'M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5', phone: 'M7 2h10v20H7z M11 19h2', down: 'M12 3v12 M8 11l4 4 4-4 M5 19h14' };
   const icon = n => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]}"/></svg>`;
 
   // ---------- dados ----------
@@ -87,6 +87,10 @@
     if (!travado && x.arquivo) return `<a class="book" href="${esc(x.arquivo)}" target="_blank" rel="noopener">${dentro}</a>`;
     return `<button class="book ${travado ? 'locked' : ''}" type="button" data-item="${tipo}:${x.id}">${dentro}${travado ? '<small class="hint">Bloqueado</small>' : ''}</button>`;
   }
+  // Baixar os mapas: um PDF por volume (files/pdf/<vol>.pdf) e um botão que baixa todos
+  const secPdf = () => `<section class="section" id="pdfs"><div class="section-head"><div><h2>Baixar os mapas em PDF</h2><p>Um PDF por volume, para imprimir ou estudar sem internet.</p></div></div>
+      <div class="rows card">${EST.map(v => `<a class="row" href="files/pdf/${v.id}.pdf" download><span class="cod" style="--c:${v.cor}">${v.aba}</span><span class="tit"><b>${esc(v.curto)}</b><small>${v.total} mapas · PDF</small></span>${icon('down')}</a>`).join('')}</div>
+      <button class="btn" type="button" data-baixartodos style="margin-top:14px">${icon('down')} Baixar todos os PDFs</button></section>`;
   const grade = (lista, tipo) => `<div class="books">${lista.map(x => capa(x, tipo)).join('')}</div>`;
   const comprar = (x, rotulo = 'Conhecer') => x.link?.trim() ? `<a class="btn pink" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${rotulo} ›</a>` : `<button class="btn pink" type="button" data-indisponivel>${rotulo} ›</button>`;
 
@@ -109,6 +113,7 @@
       ${rev.length ? `<section class="section"><div class="section-head"><div><h2>Para revisar hoje</h2><p>Rever em 1, 3, 7 e 21 dias fixa mais do que reler tudo de uma vez.</p></div></div><div class="rows card">${rev.slice(0, 5).map(linhaMapa).join('')}</div>${rev.length > 5 ? `<small class="muted">e mais ${rev.length - 5}</small>` : ''}</section>` : ''}
       <section class="section"><div class="section-head"><div><h2>Volumes</h2><p>Escolha por onde começar.</p></div><a href="#/progresso">Ver progresso ›</a></div>
         <div class="vols">${EST.map(v => `<a class="vol" href="#/mapas/${v.id}"><img src="files/capas/${v.id}.webp" alt="" loading="lazy" width="300" height="400"><h3>${esc(v.curto)}</h3><small>${v.total} mapas · ${feitosEm(TODOS.filter(m => m.vol === v))} feitos</small>${barra(feitosEm(TODOS.filter(m => m.vol === v)), v.total, v.cor)}</a>`).join('')}</div></section>
+      ${secPdf()}
       <section class="section"><div class="section-head"><div><h2>Seus bônus</h2><p>Presentes que vieram com o seu kit.</p></div><a href="#/bonus">Ver todos ›</a></div>${grade(cfg.bonus, 'bonus')}</section>
       <section class="section"><div class="section-head"><div><h2>Seus extras</h2><p>Comprados à parte. Os ainda não liberados aparecem com cadeado.</p></div></div>${grade(cfg.extras, 'extra')}</section>
       <section class="section install"><div>${icon('phone')}<div><h3>Use como aplicativo</h3><small>No celular, abra o menu do navegador e toque em “Adicionar à tela inicial”.</small></div></div></section>`;
@@ -126,7 +131,7 @@
     const corpo = `
       <div class="tabs" role="tablist">${EST.map(x => `<a role="tab" href="#/mapas/${x.id}" class="${x === v ? 'on' : ''}" style="--c:${x.cor}" ${x === v ? 'aria-selected="true"' : ''}>${x.aba}</a>`).join('')}</div>
       <article class="volhead" style="--c:${v.cor}"><img src="files/capas/${v.id}.webp" alt="" width="300" height="400"><div><div class="eyebrow">${v.total} MAPAS</div><h2>${esc(v.nome)}</h2><p>${esc(v.objetivo)}</p>
-        ${barra(fV, v.total, v.cor)}<small>${fV} de ${v.total} feitos · ${libV} já liberados</small></div></article>
+        ${barra(fV, v.total, v.cor)}<small>${fV} de ${v.total} feitos · ${libV} já liberados</small><a class="btn small pdfbtn" href="files/pdf/${v.id}.pdf" download>${icon('down')} Baixar o volume em PDF</a></div></article>
       ${libV < v.total ? aviso() : ''}
       <div class="modo"><button type="button" data-modo="bloco" class="${modo === 'bloco' ? 'on' : ''}">Por bloco</button><button type="button" data-modo="trilha" class="${modo === 'trilha' ? 'on' : ''}">Trilha de estudo</button></div>
       ${modo === 'trilha' ? `<p class="muted modo-dica">Ordem sugerida: alterna gramática, vocabulário e situação, com revisão no caminho. Cada etapa tem 10 mapas.</p><div class="acc">${etapas.map((e, i) => { const lib = e.filter(m => m.ok).length, fe = feitosEm(e);
@@ -144,7 +149,7 @@
     const i = LIBERADOS.indexOf(m), ant = LIBERADOS[i - 1], prox = LIBERADOS[i + 1], f = feitos.has(m.cod);
     app.innerHTML = `<div class="leitor" style="--c:${m.vol.cor}">
       <header class="lbar"><a class="round" href="#/mapas/${m.vol.id}" aria-label="Voltar">${icon('back')}</a><div class="ltit"><span class="cod">${m.cod}</span><b>${esc(m.de)}</b><small>${esc(m.pt)} · ${esc(m.bloco.n + ' ' + m.bloco.nome)}</small></div>
-        <div class="ztools"><button class="round" data-zoom="-1" aria-label="Diminuir zoom">${icon('minus')}</button><button class="round" data-zoom="1" aria-label="Aumentar zoom">${icon('plus')}</button><button class="round" data-full aria-label="Tela cheia">${icon('full')}</button></div></header>
+        <div class="ztools"><a class="round" href="${img(m)}" download="${m.slug}.webp" aria-label="Baixar este mapa" title="Baixar este mapa">${icon('down')}</a><button class="round" data-zoom="-1" aria-label="Diminuir zoom">${icon('minus')}</button><button class="round" data-zoom="1" aria-label="Aumentar zoom">${icon('plus')}</button><button class="round" data-full aria-label="Tela cheia">${icon('full')}</button></div></header>
       <div class="viewer" id="viewer"><img id="vimg" src="${img(m)}" alt="${esc(m.cod + ' ' + m.de)}" draggable="false"></div>
       <footer class="lfoot">${ant ? `<a class="btn ghost" href="#/mapa/${ant.slug}">${icon('back')}<span>Anterior</span></a>` : '<span class="btn ghost off">' + icon('back') + '<span>Anterior</span></span>'}
         <button class="btn ${f ? 'feito' : ''}" data-feito="${m.cod}">${icon('check')}<span>${f ? 'Feito!' : 'Marcar como feito'}</span></button>
@@ -233,9 +238,10 @@
   });
   document.addEventListener('focusin', e => { if (e.target.matches('[data-busca] input') && rota().partes[0] !== 'buscar') go('buscar?q='); });
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-logout],[data-soon],[data-item],[data-indisponivel],[data-close],[data-feito],[data-zoom],[data-full],[data-modo],[data-revisei]');
+    const t = e.target.closest('[data-baixartodos],[data-logout],[data-soon],[data-item],[data-indisponivel],[data-close],[data-feito],[data-zoom],[data-full],[data-modo],[data-revisei]');
     if (!t) return;
     if (t.matches('[data-close]')) { if (e.target === t || t.matches('button')) overlay.innerHTML = ''; return; }
+    if (t.matches('[data-baixartodos]')) { EST.forEach((v, i) => setTimeout(() => { const a = document.createElement('a'); a.href = `files/pdf/${v.id}.pdf`; a.download = `Mapas-de-Alemao-${v.id}.pdf`; document.body.appendChild(a); a.click(); a.remove(); }, i * 900)); return; }
     if (t.matches('[data-logout]')) { email = ''; store.remove('email'); return render(); }
     if (t.matches('[data-soon]')) return semMapa(t.dataset.soon);
     if (t.matches('[data-modo]')) { store.set('modo', t.dataset.modo); const y = window.scrollY; render(); return window.scrollTo(0, y); }

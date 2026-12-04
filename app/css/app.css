@@ -181,3 +181,6 @@ img { display: block; max-width: 100%; }
 .modo button.on { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(25,36,81,.1); }
 .modo-dica { margin: 10px 4px 0; font-size: 12px; }
 .revisar { display: flex; align-items: center; gap: 10px; margin: 0 14px; padding: 11px 14px; border-radius: 16px; background: #fff7dd; color: #6b5200; font-weight: 600; text-align: left; }
+/* baixar PDF */
+.pdfbtn{margin-top:12px;display:inline-flex;align-items:center;gap:8px}
+.pdfbtn .icon,[data-baixartodos] .icon{width:18px;height:18px}
